@@ -8,7 +8,7 @@
       "name": "patxiscake-reels",
       "source": "./plugins/patxiscake-reels",
       "description": "Crea reels animados de Patxiscake con HyperFrames y TU propia clave de ElevenLabs.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

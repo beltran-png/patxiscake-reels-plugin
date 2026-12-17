@@ -16,7 +16,7 @@ Reels verticales animados (1080×1920, 30 fps, ≥30 s), hechos con código Hype
 
 ## Dónde está cada cosa
 
-- **Kit** (solo lectura): `kit/` del plugin, dos niveles por encima de esta skill (`<carpeta de esta skill>/../../kit`). No se trabaja ahí.
+- **Kit** (solo lectura): `kit/` del plugin, dos niveles por encima de esta skill (`<carpeta de esta skill>/../../kit`). Si la skill se copió a `~/.claude/skills` o `~/.codex/skills`, el kit está en la copia del repositorio: `~/patxiscake-reels-plugin/plugins/patxiscake-reels/kit` (en ese caso, `git -C ~/patxiscake-reels-plugin pull` lo actualiza). Lo reconocerás por el archivo `.plugin-kit`. No se trabaja ahí.
 - **Carpeta de trabajo** de la persona (por defecto `~/Patxiscake-reels`): `tools/`, `assets/` (biblioteca de personajes, fondos, sfx, mapas…), `template/`, `examples/`, `reels/`, `renders/` y `videos terminados/`.
 
 ## Primera vez (instalación)
@@ -28,6 +28,8 @@ Reels verticales animados (1080×1920, 30 fps, ≥30 s), hechos con código Hype
 3. Clave: si no hay `.env` con `ELEVENLABS_API_KEY=sk_…`, pide a la persona que la cree **ella misma**:
    elevenlabs.io → Developers → API keys → Create key → permiso **solo Text to Speech** → **límite de créditos** → pegarla en `~/Patxiscake-reels/.env` (`cp .env.example .env`).
    Necesita un plan de pago (Starter o superior) para usar las voces de la biblioteca por API. No le pidas que pegue la clave en el chat.
+   Para quien no es técnico: crea el archivo (`cp .env.example .env`), ábrelo en TextEdit (`open -e ~/Patxiscake-reels/.env`) y dile que pegue su clave después del `=`, guarde (⌘S) y te avise. Luego comprueba solo que la línea empieza por `ELEVENLABS_API_KEY=sk_`, sin mostrar la clave.
+   Si escribe la clave en el chat, no la uses ni la copies a ningún archivo. Dile que la borre en ElevenLabs y cree otra.
 
 ## Hacer un reel
 

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Patxiscake Reels · Easy guide</title>
+<style>
+  @font-face { font-family: "Gaegu"; src: url("../plugins/patxiscake-reels/kit/assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Pretendard"; src: url("../plugins/patxiscake-reels/kit/assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+  @page { size: A4; margin: 0; }
+  :root {
+    --cream: #fffaf1; --paper: #f4eadb; --ink: #3a2418; --orange: #f08a24; --coral: #e8432c;
+    --yellow: #ffe27a; --pink: #ffcfd9; --mint: #c9eedb; --lilac: #ddd3ff; --sky: #cfe6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--cream); color: var(--ink); font-family: "Pretendard", sans-serif; font-size: 12.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .A { width: 210mm; height: 297mm; position: relative; overflow: hidden; padding: 20mm 18mm 16mm; page-break-after: always; background: var(--cream); }
+  .A:last-child { page-break-after: auto; }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; background: var(--paper);
+    clip-path: polygon(0 18%, 6% 10%, 13% 20%, 21% 8%, 30% 16%, 38% 6%, 47% 18%, 55% 9%, 64% 17%, 72% 7%, 81% 15%, 90% 6%, 100% 14%, 100% 100%, 0 100%); }
+  .A > *:not(.floor):not(.deco):not(.foot) { position: relative; z-index: 2; }
+  .deco { position: absolute; z-index: 1; }
+  h1, h2, h3, .hand { font-family: "Gaegu", "Pretendard", sans-serif; font-weight: 700; }
+  h1 { font-size: 52pt; line-height: 0.95; letter-spacing: -0.5pt; }
+  h2 { font-size: 34pt; line-height: 1; margin-bottom: 4mm; }
+  h3 { font-size: 19pt; margin: 4mm 0 1.5mm; }
+  p { margin-bottom: 2.5mm; }
+  em { font-style: normal; color: var(--orange); }
+  b { font-weight: 750; }
+  .kicker { display: inline-block; font-family: "Gaegu"; font-weight: 700; font-size: 15pt; padding: 1mm 4mm; border: 2.2px solid var(--ink); border-radius: 3mm; background: var(--yellow); transform: rotate(-2deg); margin-bottom: 5mm; box-shadow: 2px 3px 0 var(--ink); }
+  .stk { display: inline-block; font-family: "Gaegu"; font-weight: 700; padding: 0.6mm 3mm; border: 2px solid var(--ink); border-radius: 2.5mm; box-shadow: 2px 2px 0 var(--ink); }
+  .y { background: var(--yellow); } .p { background: var(--pink); } .m { background: var(--mint); } .l { background: var(--lilac); } .s { background: var(--sky); } .w { background: #fff; }
+  .card { background: #fff; border: 2.4px solid var(--ink); border-radius: 5mm; padding: 5mm 6mm; box-shadow: 3px 4px 0 var(--ink); margin-bottom: 5mm; }
+  .step { display: grid; grid-template-columns: 15mm 1fr; gap: 4mm; align-items: start; margin-bottom: 5mm; }
+  .num { width: 13mm; height: 13mm; border-radius: 50%; border: 2.4px solid var(--ink); background: var(--orange); color: #fff; font-family: "Gaegu"; font-weight: 700; font-size: 22pt; display: flex; align-items: center; justify-content: center; box-shadow: 2px 2px 0 var(--ink); }
+  .copy { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10.5pt; background: #fffdf6; border: 2px dashed var(--ink); border-radius: 3mm; padding: 3mm 4mm; margin: 2mm 0 1mm; white-space: pre-wrap; word-break: break-word; }
+  .label { font-family: "Gaegu"; font-weight: 700; font-size: 12pt; color: var(--coral); }
+  .warn { background: #fff1ee; border-color: var(--coral); box-shadow: 3px 4px 0 var(--coral); }
+  .ok { background: #effbf4; }
+  ul.tick { list-style: none; } ul.tick li { padding-left: 7mm; position: relative; margin-bottom: 1.6mm; }
+  ul.tick li::before { content: "✓"; position: absolute; left: 0; color: #2f9e5b; font-weight: 800; }
+  ul.cross li::before { content: "✗"; color: var(--coral); }
+  .row { display: flex; gap: 5mm; } .row > * { flex: 1; }
+  .small { font-size: 10.5pt; }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 8mm; z-index: 3; display: flex; justify-content: space-between; font-family: "Gaegu"; font-weight: 700; font-size: 12pt; opacity: 0.75; }
+  .flow { display: flex; flex-direction: column; gap: 3mm; }
+  .flow .card { margin: 0; display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; padding: 3.5mm 5mm; }
+  .flow .ic { font-size: 20pt; line-height: 1; }
+  .you { font-family: "Gaegu"; font-weight: 700; font-size: 11pt; padding: 0 2mm; border-radius: 2mm; border: 1.6px solid var(--ink); background: var(--yellow); margin-left: 2mm; white-space: nowrap; }
+  .chat { background: #fff; border: 2.4px solid var(--ink); border-radius: 5mm 5mm 5mm 1mm; padding: 3mm 5mm; box-shadow: 2px 3px 0 var(--ink); margin-bottom: 3.5mm; font-size: 12pt; }
+  .chat::before { content: "💬 "; }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="A">
+  <div class="floor"></div>
+  <img class="deco" src="../plugins/patxiscake-reels/kit/assets/mascot/mascot-wave.png" style="right: 16mm; top: 22mm; width: 52mm; transform: rotate(6deg)" />
+  <span class="kicker">Patxiscake team · easy guide</span>
+  <h1>Make <em>Patxiscake</em><br />reels with<br />Claude ✨</h1>
+  <p style="font-size: 15pt; max-width: 120mm; margin-top: 6mm">You write one message. Claude writes the script, draws the scenes, adds the Korean voice and gives you a finished Instagram reel. No video editing and no code.</p>
+  <div style="margin-top: 7mm; display: flex; gap: 3mm; flex-wrap: wrap">
+    <span class="stk y" style="transform: rotate(-3deg)">💬 You ask</span>
+    <span class="stk p" style="transform: rotate(2deg)">📝 You approve the script</span>
+    <span class="stk m" style="transform: rotate(-1deg)">🎬 You get the video</span>
+  </div>
+  <div class="deco" style="left: 16mm; right: 16mm; bottom: 20mm; display: flex; align-items: flex-end; justify-content: space-between">
+    <img src="../plugins/patxiscake-reels/kit/assets/characters/yuki.png" style="height: 70mm" />
+    <img src="../plugins/patxiscake-reels/kit/assets/characters/patxi.png" style="height: 64.4mm" />
+    <img src="../plugins/patxiscake-reels/kit/assets/characters/marc.png" style="height: 64.4mm" />
+    <img src="../plugins/patxiscake-reels/kit/assets/characters/rafa.png" style="height: 70mm" />
+    <img src="../plugins/patxiscake-reels/kit/assets/sprites/cake-cheer.png" style="height: 40mm" />
+  </div>
+  <div class="foot"><span>빠치즈케이크 · Patxiscake</span><span>1 / 6</span></div>
+</section>
+
+<!-- 2 · QUÉ NECESITAS -->
+<section class="A">
+  <div class="floor"></div>
+  <img class="deco" src="../plugins/patxiscake-reels/kit/assets/sprites/patxi-phone.png" style="right: 14mm; bottom: 18mm; height: 82mm" />
+  <span class="kicker" style="background: var(--mint)">Before you start</span>
+  <h2>What you need (once)</h2>
+  <p>Get these four things ready. Setup takes about 15 minutes, and you only do it once.</p>
+
+  <div class="card"><h3 style="margin-top: 0">🐙 A GitHub account</h3>
+    <p>The tool lives in a private GitHub folder. Send your GitHub username to Bel, then click <b>Accept invitation</b> in the email from GitHub.</p></div>
+  <div class="card"><h3 style="margin-top: 0">🤖 The Claude app (or Codex)</h3>
+    <p>Download the Claude desktop app from <b>claude.ai/download</b>, sign in and open the <b>Code</b> tab. You need a paid Claude plan (Pro or Max). If you use Codex instead, it works the same way.</p></div>
+  <div class="card"><h3 style="margin-top: 0">🎙️ Your own ElevenLabs account</h3>
+    <p>This makes the Korean voice. Use a paid plan (<b>Starter</b> or higher), because the free plan can't use the Korean voices. Each reel uses only a small part of the monthly credits.</p></div>
+  <div class="card" style="max-width: 125mm"><h3 style="margin-top: 0">💻 A Mac</h3>
+    <p class="small">Everything was tested on a Mac. Claude installs whatever else is missing for you.</p></div>
+  <div class="foot"><span>What you need</span><span>2 / 6</span></div>
+</section>
+
+<!-- 3 · INSTALAR -->
+<section class="A">
+  <div class="floor"></div>
+  <img class="deco" src="../plugins/patxiscake-reels/kit/assets/mascot/mascot-happy.png" style="right: 16mm; top: 18mm; width: 34mm; transform: rotate(-6deg)" />
+  <span class="kicker" style="background: var(--sky)">Setup · step by step</span>
+  <h2>Install it in 3 steps</h2>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3 style="margin-top: 0">Accept the GitHub invite</h3>
+    <p>Open the email from GitHub and click <b>Accept invitation</b>. You can also go straight to:</p>
+    <div class="copy">github.com/beltran-png/patxiscake-reels-plugin</div>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3 style="margin-top: 0">Add the plugin</h3>
+    <p>In the Claude app, open the <b>Code</b> tab, choose any folder (for example <b>Documents</b>) and paste this message:</p>
+    <div class="copy">Install the Patxiscake Reels tool for me:
+1. Check that I'm logged in to GitHub. If I'm not, log me in with the browser (gh auth login --web, then gh auth setup-git).
+2. Download github.com/beltran-png/patxiscake-reels-plugin into ~/patxiscake-reels-plugin.
+3. Install the plugin "patxiscake-reels" from that folder. If you can't, copy its skill folder (plugins/patxiscake-reels/skills/patxiscake-reel) into ~/.claude/skills (and ~/.codex/skills if I use Codex).
+Explain each step to me in simple words.</div>
+    <p class="small">If Claude shows you a code and opens a GitHub page, type the code there and click <b>Authorize</b>. That's how GitHub knows it's you. When Claude says it's finished, <b>close the chat</b>.</p>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h3 style="margin-top: 0">Set up your reels folder</h3>
+    <p>Start a <b>new</b> chat in the Code tab and paste:</p>
+    <div class="copy">Set up my Patxiscake reels folder.</div>
+    <p class="small">Claude creates a folder called <b>Patxiscake-reels</b> in your home folder, installs what's missing and asks for your ElevenLabs key. Page 4 explains how to add it.</p>
+  </div></div>
+  <div class="foot"><span>Install</span><span>3 / 6</span></div>
+</section>
+
+<!-- 4 · CLAVE -->
+<section class="A">
+  <div class="floor"></div>
+  <img class="deco" src="../plugins/patxiscake-reels/kit/assets/sprites/cake-scold.png" style="right: 12mm; top: 14mm; width: 50mm" />
+  <span class="kicker" style="background: var(--pink)">Super important 🔑</span>
+  <h2 style="max-width: 130mm">Your <em>own</em> voice key</h2>
+  <p style="max-width: 125mm">The Korean voice comes from ElevenLabs. <b>Everyone uses their own key</b>, so the credits come out of your account. The tool doesn't include anyone else's key, and it refuses to run without yours.</p>
+
+  <div class="card">
+    <h3 style="margin-top: 0">Create your key (2 minutes)</h3>
+    <div class="step" style="margin-bottom: 2mm"><div class="num" style="width: 9mm; height: 9mm; font-size: 15pt">a</div><div>Go to <b>elevenlabs.io</b> → <b>Developers</b> → <b>API keys</b> → <b>Create key</b>.</div></div>
+    <div class="step" style="margin-bottom: 2mm"><div class="num" style="width: 9mm; height: 9mm; font-size: 15pt">b</div><div>Under permissions, turn on <b>only “Text to Speech”</b>. Add a <b>credit limit</b> (for example 20,000) so it can never spend too much.</div></div>
+    <div class="step" style="margin-bottom: 0"><div class="num" style="width: 9mm; height: 9mm; font-size: 15pt">c</div><div>Copy the key. It starts with <b>sk_</b>.</div></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top: 0">Paste it in the right place</h3>
+    <p>When Claude asks for it, it opens a small text file in <b>TextEdit</b> with the line <span class="stk w" style="font-family: ui-monospace, Menlo; font-size: 10pt; box-shadow: none">ELEVENLABS_API_KEY=</span>.<br />Paste your key right after the <b>=</b>, press <b>⌘S</b> to save, close the file and tell Claude “done”.</p>
+  </div>
+
+  <div class="row">
+    <div class="card ok"><div class="label" style="color: #2f9e5b">DO ✓</div>
+      <ul class="tick small"><li>Use your own key</li><li>Paste it only in the TextEdit file</li><li>Set a credit limit</li></ul></div>
+    <div class="card warn"><div class="label">NEVER ✗</div>
+      <ul class="tick cross small"><li>Paste a key in the chat</li><li>Share your key, or ask for someone else's</li><li>Send it on Slack or by email</li></ul></div>
+  </div>
+  <p class="small"><b>Pasted it in the chat by mistake?</b> Delete that key in ElevenLabs and create a new one. It only takes a minute.</p>
+  <div class="foot"><span>Your key</span><span>4 / 6</span></div>
+</section>
+
+<!-- 5 · HACER UN REEL -->
+<section class="A">
+  <div class="floor"></div>
+  <img class="deco" src="../plugins/patxiscake-reels/kit/assets/sprites/cake-point.png" style="right: 10mm; top: 16mm; width: 46mm" />
+  <span class="kicker">The fun part 🎬</span>
+  <h2>Make a reel</h2>
+  <p style="max-width: 128mm">Open the Code tab, choose your <b>Patxiscake-reels</b> folder and just ask. For example:</p>
+  <div class="chat">Make a Patxiscake reel about 3 fun facts on Basque cheesecake.</div>
+  <div class="chat">Make EP.3 of “Patxi is stuck in Spain”: 40 comments and 25 new followers.</div>
+  <div class="chat">Make 5 versions of reel 25 with a different hook.</div>
+
+  <h3>What happens next</h3>
+  <div class="flow">
+    <div class="card"><div class="ic">📝</div><div><b>Claude writes the script</b> in Korean and shows it to you.<span class="you">you approve</span></div></div>
+    <div class="card"><div class="ic">🎙️</div><div><b>It records the voice</b> with your ElevenLabs key: Aria, the Patxiscake narrator.</div></div>
+    <div class="card"><div class="ic">🎨</div><div><b>It builds the scenes</b> with our characters, backgrounds and sound effects.</div></div>
+    <div class="card"><div class="ic">👀</div><div><b>It checks the whole video</b>, listens to all the audio and fixes problems.</div></div>
+    <div class="card"><div class="ic">📦</div><div>The finished video is in <b>Patxiscake-reels → videos terminados</b>.<span class="you">you watch it</span></div></div>
+  </div>
+  <p class="small" style="margin-top: 3mm">Want changes? Just say so, for example: “Make the start faster” or “Change the last sentence”.</p>
+  <div class="foot"><span>Make a reel</span><span>5 / 6</span></div>
+</section>
+
+<!-- 6 · REGLAS Y AYUDA -->
+<section class="A">
+  <div class="floor"></div>
+  <img class="deco" src="../plugins/patxiscake-reels/kit/assets/sprites/patxi-nervous-l.png" style="right: 14mm; bottom: 18mm; height: 64mm" />
+  <img class="deco" src="../plugins/patxiscake-reels/kit/assets/sprites/prop-slice.png" style="right: 22mm; top: 22mm; width: 30mm; transform: rotate(8deg)" />
+  <span class="kicker" style="background: var(--lilac)">Good to know</span>
+  <h2>Team rules</h2>
+  <p class="small" style="max-width: 125mm">Claude already knows these rules, but check them when you watch a video:</p>
+  <div class="card" style="max-width: 140mm">
+    <ul class="tick">
+      <li>🍰 The cake top is <b>golden brown</b>, never black or burnt-looking.</li>
+      <li>📅 The launch date is <b>16 December</b> (12월 16일), with the link in the bio.</li>
+      <li>🔢 Only use the official numbers: 2,000+ cakes, Tumblbug and Wadiz results.</li>
+      <li>🇰🇷 <b>Hyunseo</b> checks the Korean and <b>Marc</b> checks the final video.</li>
+      <li>📱 We post on <b>Instagram only</b>.</li>
+    </ul>
+  </div>
+
+  <h2 style="font-size: 28pt; margin-top: 6mm">If something goes wrong</h2>
+  <div class="card" style="max-width: 140mm">
+    <p><b>“Missing your ElevenLabs key”</b> → go back to page 4.</p>
+    <p><b>“401” or “invalid key”</b> → the key is wrong or doesn't have “Text to Speech” turned on. Create a new one.</p>
+    <p><b>“402” or “quota”</b> → you're out of credits, or your plan is the free one.</p>
+    <p style="margin-bottom: 0"><b>Anything else</b> → tell Claude what you see in plain words. If you're still stuck, ask Bel.</p>
+  </div>
+  <div class="foot"><span>Rules & help</span><span>6 / 6</span></div>
+</section>
+
+</body>
+</html>

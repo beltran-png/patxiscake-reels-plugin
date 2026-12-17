@@ -1,6 +1,6 @@
 {
   "name": "patxiscake-reels",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Crea reels animados de Patxiscake (HyperFrames + voz de ElevenLabs con la clave de cada persona).",
   "author": { "name": "Patxiscake" },
   "keywords": ["patxiscake", "reels", "hyperframes", "instagram"],
