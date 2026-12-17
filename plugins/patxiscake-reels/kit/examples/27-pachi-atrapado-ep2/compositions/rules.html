@@ -1,0 +1,115 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+    @font-face { font-family: "Gaegu"; src: url("assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Gaegu", "Pretendard", sans-serif; color: #3a2418; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .bg { position: absolute; left: -700px; top: -700px; width: 2480px; height: 3320px; }
+    .mk { filter: url(#wob-rules); }
+    .ch { position: absolute; width: 0; height: 0; }
+    .ch .pose { position: absolute; bottom: 0; left: 0; translate: -50% 0; width: auto; opacity: 0; transform-origin: 50% 100%; }
+    .ch .pose.on { opacity: 1; }
+    .sp { position: absolute; display: block; }
+    .stk, .badge {
+      position: absolute; border: 5px solid #3a2418; font-family: "Gaegu", sans-serif; font-weight: 700; color: #3a2418;
+      box-shadow: 6px 7px 0 rgba(58, 36, 24, 0.2);
+      background-image: repeating-linear-gradient(-32deg, rgba(255,255,255,0.3) 0 4px, rgba(255,255,255,0) 4px 11px);
+      -webkit-text-stroke: 1.4px #3a2418;
+    }
+    .stk { padding: 4px 30px 10px; border-radius: 22px 32px 18px 34px / 30px 18px 34px 22px; font-size: 64px; line-height: 1.05; white-space: nowrap; }
+    .badge { display: flex; align-items: center; justify-content: center; border-radius: 30px 38px 26px 40px / 38px 26px 40px 30px; font-size: 84px; line-height: 1; }
+    .y { background-color: #ffe27a; } .p { background-color: #ffc4cf; } .m { background-color: #bfeccf; }
+    .l { background-color: #d9c8f5; } .b { background-color: #bfe0f7; } .w { background-color: #ffffff; }
+    .mark { position: absolute; font-family: "Gaegu", sans-serif; font-weight: 700; color: #e8432c; -webkit-text-stroke: 2px #3a2418; line-height: 1; }
+    .stamp { position: absolute; border: 9px solid #e8432c; color: #e8432c; font-family: "Gaegu", sans-serif; font-weight: 700; padding: 0 30px 8px; border-radius: 18px; line-height: 1.05; white-space: nowrap; background: rgba(255,250,241,0.92); }
+    .cf { position: absolute; width: 22px; height: 30px; border: 3px solid #3a2418; opacity: 0; }
+    .sweat { position: absolute; width: 50px; height: 76px; }
+
+
+    #ru-still, #ru-vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #ru-count { position: absolute; left: 90px; top: 580px; font-size: 60px; }
+    #ru-free { position: absolute; left: 330px; top: 720px; font-size: 92px; }
+    .ru-card { position: absolute; left: 140px; width: 800px; height: 200px; display: flex; align-items: center; gap: 30px; padding: 0 40px; background: #fff; border: 8px solid #3a2418; border-radius: 40px; box-shadow: 10px 12px 0 rgba(58,36,24,0.18); font-family: "Pretendard"; font-weight: 900; font-size: 74px; color: #3a2418; }
+    .ru-card img { width: 140px; }
+    #ru-ticket { position: absolute; left: 110px; top: 900px; width: 860px; height: 380px; background: #ffe27a; border: 9px solid #3a2418; border-radius: 40px; box-shadow: 12px 14px 0 rgba(58,36,24,0.2); text-align: center; font-family: "Pretendard"; font-weight: 900; color: #3a2418; }
+    #ru-ticket .a { margin-top: 40px; font-size: 62px; } #ru-ticket .b { font-family: "Gaegu"; font-size: 140px; line-height: 1; color: #e8432c; -webkit-text-stroke: 3px #3a2418; }
+    #ru-ticket::after { content: ""; position: absolute; left: 0; right: 0; top: 150px; border-top: 6px dashed #3a2418; opacity: 0.5; }
+
+  </style>
+  <div id="root" data-composition-id="rules" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="wob-rules" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence id="wob-rules-t" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" /><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+    <img id="ru-still" src="assets/maps/route-end.png" alt="" />
+    <video id="ru-vid" class="clip" src="assets/maps/route.mp4" data-start="0" data-duration="7.2" data-track-index="0" muted playsinline></video>
+    <div class="cam" id="rules-cam">
+      <div class="stk y mk" id="ru-count" style="opacity: 0">빠치: 7 / 10,000km</div>
+      <div class="stamp" id="ru-free" style="opacity: 0">마감 없음!</div>
+      <div class="ru-card" id="ru-c1" style="top: 900px; opacity: 0"><img src="assets/sprites/prop-comment.png" alt="" /><span>댓글 = <span style="color: #2fa35a">+2km</span></span></div>
+      <div class="ru-card" id="ru-c2" style="top: 1140px; opacity: 0"><img src="assets/sprites/prop-follow.png" alt="" /><span>팔로우 = <span style="color: #e8432c">−1km</span></span></div>
+      <div id="ru-ticket" style="opacity: 0"><div class="a">이 영상 댓글 1,000개 =</div><div class="b">비행기 표!</div></div>
+      <img class="sp" id="ru-plane" src="assets/sprites/prop-plane.png" style="left: -400px; top: 1320px; width: 340px" alt="" />
+      <div class="ch" id="ru-ck" style="left: 880px; top: 1580px"><img class="pose on" id="ru-ck-point" src="assets/sprites/cake-point.png" style="height: 230px" alt="" /><img class="pose" id="ru-ck-cheer" src="assets/sprites/cake-cheer.png" style="height: 230px" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    /*CUES:START (generado por tools/make-dialogue.mjs) */
+    const T = {"c15":0.12,"c16":4.12,"c17":8.658};
+    const E = {"c15":3.9,"c16":8.498,"c17":11.73};
+    const D = 11.77;
+    /*CUES:END*/
+    const tl = gsap.timeline({ paused: true });
+    const pop = (s, t, r = 0, d = 0.3) =>
+      tl.fromTo(s, { scale: 0, rotation: r - 14, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: d, ease: "back.out(2.4)" }, t);
+    const out = (s, t, d = 0.16) => tl.to(s, { scale: 0, opacity: 0, duration: d, ease: "back.in(2)" }, t);
+    const loop = (s, t0, t1, from, to, per) => {
+      if (t1 - t0 < 0.2) return;
+      const n = Math.max(1, Math.round((t1 - t0) / per));
+      tl.fromTo(s, from, { ...to, duration: (t1 - t0) / n, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, t0);
+    };
+    const sway = (s, t0, t1, amp = 3, per = 0.45) => loop(s, t0, t1, { rotation: -amp }, { rotation: amp }, per);
+    const talk = (s, t0, t1, per = 0.15) => loop(s, t0, t1, { scaleY: 1, scaleX: 1 }, { scaleY: 0.955, scaleX: 1.03 }, per);
+    const bob = (s, t0, t1, h = 10, per = 0.5) => loop(s, t0, t1, { y: 0 }, { y: -h }, per);
+    const hop = (s, t, h = 50) => tl.fromTo(s, { y: 0 }, { y: -h, duration: 0.13, ease: "power2.out", yoyo: true, repeat: 1 }, t);
+    const shake = (s, t, a = 16, d = 0.36) => {
+      const k = 8;
+      for (let i = 0; i < k; i++) tl.to(s, { x: (i % 2 ? -a : a) * (1 - i / k), duration: d / k, ease: "none" }, t + (i * d) / k);
+      tl.to(s, { x: 0, duration: 0.04 }, t + d);
+    };
+    // cambio de pose seco con rebote: pose(id-del-personaje, "nombre", t)
+    const pose = (ch, name, t) => {
+      tl.set(`#${ch} .pose`, { opacity: 0 }, t).set(`#${ch}-${name}`, { opacity: 1 }, t);
+      tl.fromTo(`#${ch}`, { scaleY: 0.92, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)" }, t);
+    };
+    const cam = (t, s, px, py, d = 0.35, ease = "power3.out") =>
+      tl.to("#rules-cam", { scale: s, x: 540 - px * s, y: 960 - py * s, duration: d, ease }, t);
+    const camSet = (t, s, px, py) => tl.set("#rules-cam", { scale: s, x: 540 - px * s, y: 960 - py * s }, t);
+    const stampIn = (s, t, r = -6) => tl.fromTo(s, { scale: 2.6, rotation: r - 18, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: 0.18, ease: "power4.in" }, t);
+    const boil = () => { for (let i = 0, t = 0; t < D; i++, t = i / 8) tl.set("#wob-rules-t", { attr: { seed: 1 + (i % 6) } }, t); };
+    const burst = (sel, t) => document.querySelectorAll(sel).forEach((el, i) => {
+      const dx = +el.dataset.dx, dy = +el.dataset.dy, r = +el.dataset.r;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 }, { x: dx, y: dy, rotation: r, scale: 1, duration: 0.45, ease: "power3.out" }, t + i * 0.008);
+      tl.to(el, { y: dy + 300, rotation: r + 180, opacity: 0, duration: 0.9, ease: "power1.in" }, t + 0.45 + i * 0.008);
+    });
+    tl.set("#rules-cam", { transformOrigin: "0 0" }, 0);
+    boil();
+    tl.set("#rules-cam", { transformOrigin: "0 0" }, 0);
+    tl.fromTo("#ru-still", { scale: 1 }, { scale: 1.06, duration: Math.max(0.5, D - 7.2), ease: "none", transformOrigin: "50% 50%" }, 7.2);
+    pop("#ru-count", 0.4, -2, 0.28);
+    stampIn("#ru-free", T.c15 + 0.75, -6);
+    shake("#ru-free", T.c15 + 1.0, 6, 0.2);
+    // c16: las dos reglas
+    out("#ru-free", T.c16 - 0.1, 0.15);
+    tl.fromTo("#ru-c1", { opacity: 1, x: -1100 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.5)" }, T.c16 + 0.05);
+    tl.fromTo("#ru-c2", { opacity: 1, x: 1100 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(1.5)" }, T.c16 + 1.9);
+    shake("#ru-c2", T.c16 + 2.3, 10, 0.3);
+    // c17: reto de 1.000 comentarios = billete de avión
+    tl.to("#ru-c1, #ru-c2", { opacity: 0, scale: 0.6, duration: 0.18 }, T.c17);
+    tl.fromTo("#ru-ck", { y: 500 }, { y: 0, duration: 0.28, ease: "back.out(1.8)" }, T.c17 - 0.1);
+    talk("#ru-ck-point", T.c17, E.c17, 0.15);
+    tl.fromTo("#ru-ticket", { opacity: 0, scale: 0.3, rotation: -12 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.35, ease: "back.out(2)" }, T.c17 + 0.15);
+    tl.fromTo("#ru-ticket .b", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, T.c17 + 1.6);
+    tl.fromTo("#ru-plane", { x: 0, y: 0, rotation: -5 }, { x: 1700, y: -300, rotation: -14, duration: 1.6, ease: "power1.in" }, T.c17 + 1.55);
+    pose("ru-ck", "cheer", T.c17 + 1.6); hop("#ru-ck", T.c17 + 1.7, 60);
+
+    window.__timelines["rules"] = tl;
+  </script>
+</template>

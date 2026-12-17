@@ -1,0 +1,95 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+    @font-face { font-family: "Gaegu"; src: url("assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Gaegu", "Pretendard", sans-serif; color: #3a2418; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .bg { position: absolute; left: -700px; top: -700px; width: 2480px; height: 3320px; }
+    .mk { filter: url(#wob-cliff); }
+    .ch { position: absolute; width: 0; height: 0; }
+    .ch .pose { position: absolute; bottom: 0; left: 0; translate: -50% 0; width: auto; opacity: 0; transform-origin: 50% 100%; }
+    .ch .pose.on { opacity: 1; }
+    .sp { position: absolute; display: block; }
+    .stk, .badge {
+      position: absolute; border: 5px solid #3a2418; font-family: "Gaegu", sans-serif; font-weight: 700; color: #3a2418;
+      box-shadow: 6px 7px 0 rgba(58, 36, 24, 0.2);
+      background-image: repeating-linear-gradient(-32deg, rgba(255,255,255,0.3) 0 4px, rgba(255,255,255,0) 4px 11px);
+      -webkit-text-stroke: 1.4px #3a2418;
+    }
+    .stk { padding: 4px 30px 10px; border-radius: 22px 32px 18px 34px / 30px 18px 34px 22px; font-size: 64px; line-height: 1.05; white-space: nowrap; }
+    .badge { display: flex; align-items: center; justify-content: center; border-radius: 30px 38px 26px 40px / 38px 26px 40px 30px; font-size: 84px; line-height: 1; }
+    .y { background-color: #ffe27a; } .p { background-color: #ffc4cf; } .m { background-color: #bfeccf; }
+    .l { background-color: #d9c8f5; } .b { background-color: #bfe0f7; } .w { background-color: #ffffff; }
+    .mark { position: absolute; font-family: "Gaegu", sans-serif; font-weight: 700; color: #e8432c; -webkit-text-stroke: 2px #3a2418; line-height: 1; }
+    .stamp { position: absolute; border: 9px solid #e8432c; color: #e8432c; font-family: "Gaegu", sans-serif; font-weight: 700; padding: 0 30px 8px; border-radius: 18px; line-height: 1.05; white-space: nowrap; background: rgba(255,250,241,0.92); }
+    .cf { position: absolute; width: 22px; height: 30px; border: 3px solid #3a2418; opacity: 0; }
+    .sweat { position: absolute; width: 50px; height: 76px; }
+
+    #cl-bg { background: #e8432c; }
+    #cl-lines { position: absolute; left: -700px; top: -700px; width: 2480px; height: 3320px; }
+    #cl-next { position: absolute; left: 160px; top: 600px; font-size: 92px; z-index: 5; }
+
+  </style>
+  <div id="root" data-composition-id="cliff" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="wob-cliff" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence id="wob-cliff-t" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" /><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+    
+    <div class="cam" id="cliff-cam">
+      <div class="bg" id="cl-bg"></div>
+      <svg id="cl-lines" viewBox="0 0 2480 3320"><path d="M1240 1850 L 3140 1850" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 3075 2342" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 2885 2800" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 2584 3194" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 2190 3495" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 1732 3685" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 1240 3750" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 748 3685" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 290 3495" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L -104 3193" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L -405 2800" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L -595 2342" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L -660 1850" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L -595 1358" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L -405 900" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L -103 506" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 290 205" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 748 15" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 1240 -50" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 1732 15" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 2190 205" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 2584 507" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 2885 900" stroke="#ff7a62" stroke-width="40"/><path d="M1240 1850 L 3075 1358" stroke="#ff7a62" stroke-width="40"/></svg>
+      <div class="ch" id="cl-px" style="left: 540px; top: 1560px"><img class="pose on" id="cl-px-panic" src="assets/sprites/patxi-panic.png" style="height: 640px" alt="" /></div>
+      <img class="sp" id="cl-pass" src="assets/sprites/prop-suitcase.png" style="left: 740px; top: 1200px; width: 200px;" alt="" />
+      <div class="stamp" id="cl-next" style="opacity: 0">다음 화에 계속!</div>
+    </div>
+  </div>
+  <script>
+    /*CUES:START (generado por tools/make-dialogue.mjs) */
+    const T = {"c20":0.12};
+    const E = {"c20":0.417};
+    const D = 1.597;
+    /*CUES:END*/
+    const tl = gsap.timeline({ paused: true });
+    const pop = (s, t, r = 0, d = 0.3) =>
+      tl.fromTo(s, { scale: 0, rotation: r - 14, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: d, ease: "back.out(2.4)" }, t);
+    const out = (s, t, d = 0.16) => tl.to(s, { scale: 0, opacity: 0, duration: d, ease: "back.in(2)" }, t);
+    const loop = (s, t0, t1, from, to, per) => {
+      if (t1 - t0 < 0.2) return;
+      const n = Math.max(1, Math.round((t1 - t0) / per));
+      tl.fromTo(s, from, { ...to, duration: (t1 - t0) / n, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, t0);
+    };
+    const sway = (s, t0, t1, amp = 3, per = 0.45) => loop(s, t0, t1, { rotation: -amp }, { rotation: amp }, per);
+    const talk = (s, t0, t1, per = 0.15) => loop(s, t0, t1, { scaleY: 1, scaleX: 1 }, { scaleY: 0.955, scaleX: 1.03 }, per);
+    const bob = (s, t0, t1, h = 10, per = 0.5) => loop(s, t0, t1, { y: 0 }, { y: -h }, per);
+    const hop = (s, t, h = 50) => tl.fromTo(s, { y: 0 }, { y: -h, duration: 0.13, ease: "power2.out", yoyo: true, repeat: 1 }, t);
+    const shake = (s, t, a = 16, d = 0.36) => {
+      const k = 8;
+      for (let i = 0; i < k; i++) tl.to(s, { x: (i % 2 ? -a : a) * (1 - i / k), duration: d / k, ease: "none" }, t + (i * d) / k);
+      tl.to(s, { x: 0, duration: 0.04 }, t + d);
+    };
+    // cambio de pose seco con rebote: pose(id-del-personaje, "nombre", t)
+    const pose = (ch, name, t) => {
+      tl.set(`#${ch} .pose`, { opacity: 0 }, t).set(`#${ch}-${name}`, { opacity: 1 }, t);
+      tl.fromTo(`#${ch}`, { scaleY: 0.92, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)" }, t);
+    };
+    const cam = (t, s, px, py, d = 0.35, ease = "power3.out") =>
+      tl.to("#cliff-cam", { scale: s, x: 540 - px * s, y: 960 - py * s, duration: d, ease }, t);
+    const camSet = (t, s, px, py) => tl.set("#cliff-cam", { scale: s, x: 540 - px * s, y: 960 - py * s }, t);
+    const stampIn = (s, t, r = -6) => tl.fromTo(s, { scale: 2.6, rotation: r - 18, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: 0.18, ease: "power4.in" }, t);
+    const boil = () => { for (let i = 0, t = 0; t < D; i++, t = i / 8) tl.set("#wob-cliff-t", { attr: { seed: 1 + (i % 6) } }, t); };
+    const burst = (sel, t) => document.querySelectorAll(sel).forEach((el, i) => {
+      const dx = +el.dataset.dx, dy = +el.dataset.dy, r = +el.dataset.r;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 }, { x: dx, y: dy, rotation: r, scale: 1, duration: 0.45, ease: "power3.out" }, t + i * 0.008);
+      tl.to(el, { y: dy + 300, rotation: r + 180, opacity: 0, duration: 0.9, ease: "power1.in" }, t + 0.45 + i * 0.008);
+    });
+    tl.set("#cliff-cam", { transformOrigin: "0 0" }, 0);
+    boil();
+
+    camSet(0, 1.5, 540, 1150);
+    cam(0.05, 1, 540, 960, 0.4, "power3.out");
+    shake("#cl-px", 0.1, 14, 0.5);
+    tl.fromTo("#cl-lines", { rotation: 0 }, { rotation: 15, duration: D, ease: "none", transformOrigin: "1240px 1850px" }, 0);
+    sway("#cl-pass", 0, D, 10, 0.25);
+    stampIn("#cl-next", 0.25, -6);
+
+    window.__timelines["cliff"] = tl;
+  </script>
+</template>

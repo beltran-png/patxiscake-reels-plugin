@@ -1,0 +1,98 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+    @font-face { font-family: "Gaegu"; src: url("assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Gaegu", "Pretendard", sans-serif; color: #3a2418; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .bg { position: absolute; left: -700px; top: -700px; width: 2480px; height: 3320px; }
+    .mk { filter: url(#wob-cta); }
+    .ch { position: absolute; width: 0; height: 0; }
+    .ch .pose { position: absolute; bottom: 0; left: 0; translate: -50% 0; width: auto; opacity: 0; transform-origin: 50% 100%; }
+    .ch .pose.on { opacity: 1; }
+    .sp { position: absolute; display: block; }
+    .stk, .badge {
+      position: absolute; border: 5px solid #3a2418; font-family: "Gaegu", sans-serif; font-weight: 700; color: #3a2418;
+      box-shadow: 6px 7px 0 rgba(58, 36, 24, 0.2);
+      background-image: repeating-linear-gradient(-32deg, rgba(255,255,255,0.3) 0 4px, rgba(255,255,255,0) 4px 11px);
+      -webkit-text-stroke: 1.4px #3a2418;
+    }
+    .stk { padding: 4px 30px 10px; border-radius: 22px 32px 18px 34px / 30px 18px 34px 22px; font-size: 64px; line-height: 1.05; white-space: nowrap; }
+    .badge { display: flex; align-items: center; justify-content: center; border-radius: 30px 38px 26px 40px / 38px 26px 40px 30px; font-size: 84px; line-height: 1; }
+    .y { background-color: #ffe27a; } .p { background-color: #ffc4cf; } .m { background-color: #bfeccf; }
+    .l { background-color: #d9c8f5; } .b { background-color: #bfe0f7; } .w { background-color: #ffffff; }
+    .mark { position: absolute; font-family: "Gaegu", sans-serif; font-weight: 700; color: #e8432c; -webkit-text-stroke: 2px #3a2418; line-height: 1; }
+    .stamp { position: absolute; border: 9px solid #e8432c; color: #e8432c; font-family: "Gaegu", sans-serif; font-weight: 700; padding: 0 30px 8px; border-radius: 18px; line-height: 1.05; white-space: nowrap; background: rgba(255,250,241,0.92); }
+    .cf { position: absolute; width: 22px; height: 30px; border: 3px solid #3a2418; opacity: 0; }
+    .sweat { position: absolute; width: 50px; height: 76px; }
+
+    #ct-bg { background: #fff3c4; }
+    #ct-date { position: absolute; left: 90px; top: 600px; width: 900px; text-align: center; font-family: "Gaegu"; font-weight: 700; font-size: 200px; line-height: 1; -webkit-text-stroke: 4px #3a2418; color: #f08a24; }
+    #ct-sub { position: absolute; left: 90px; top: 820px; width: 900px; text-align: center; font-family: "Pretendard"; font-weight: 900; font-size: 64px; color: #3a2418; }
+    #ct-link { position: absolute; left: 300px; top: 940px; font-size: 64px; }
+
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="wob-cta" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence id="wob-cta-t" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" /><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+    
+    <div class="cam" id="cta-cam">
+      <div class="bg" id="ct-bg"></div>
+      <div id="ct-date" class="mk">12.16</div>
+      <div id="ct-sub">빠치즈케이크 판매 오픈</div>
+      <div class="stk m mk" id="ct-link" style="opacity: 0">프로필 링크 ↗</div>
+      <img class="sp" id="ct-slice" src="assets/sprites/prop-slice.png" style="left: 120px; top: 1160px; width: 300px;" alt="" />
+      <div class="ch" id="ct-ck" style="left: 720px; top: 1540px"><img class="pose on" id="ct-ck-cheer" src="assets/sprites/cake-cheer.png" style="height: 330px" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    /*CUES:START (generado por tools/make-dialogue.mjs) */
+    const T = {"c21":0.12};
+    const E = {"c21":4.411};
+    const D = 5.711;
+    /*CUES:END*/
+    const tl = gsap.timeline({ paused: true });
+    const pop = (s, t, r = 0, d = 0.3) =>
+      tl.fromTo(s, { scale: 0, rotation: r - 14, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: d, ease: "back.out(2.4)" }, t);
+    const out = (s, t, d = 0.16) => tl.to(s, { scale: 0, opacity: 0, duration: d, ease: "back.in(2)" }, t);
+    const loop = (s, t0, t1, from, to, per) => {
+      if (t1 - t0 < 0.2) return;
+      const n = Math.max(1, Math.round((t1 - t0) / per));
+      tl.fromTo(s, from, { ...to, duration: (t1 - t0) / n, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, t0);
+    };
+    const sway = (s, t0, t1, amp = 3, per = 0.45) => loop(s, t0, t1, { rotation: -amp }, { rotation: amp }, per);
+    const talk = (s, t0, t1, per = 0.15) => loop(s, t0, t1, { scaleY: 1, scaleX: 1 }, { scaleY: 0.955, scaleX: 1.03 }, per);
+    const bob = (s, t0, t1, h = 10, per = 0.5) => loop(s, t0, t1, { y: 0 }, { y: -h }, per);
+    const hop = (s, t, h = 50) => tl.fromTo(s, { y: 0 }, { y: -h, duration: 0.13, ease: "power2.out", yoyo: true, repeat: 1 }, t);
+    const shake = (s, t, a = 16, d = 0.36) => {
+      const k = 8;
+      for (let i = 0; i < k; i++) tl.to(s, { x: (i % 2 ? -a : a) * (1 - i / k), duration: d / k, ease: "none" }, t + (i * d) / k);
+      tl.to(s, { x: 0, duration: 0.04 }, t + d);
+    };
+    // cambio de pose seco con rebote: pose(id-del-personaje, "nombre", t)
+    const pose = (ch, name, t) => {
+      tl.set(`#${ch} .pose`, { opacity: 0 }, t).set(`#${ch}-${name}`, { opacity: 1 }, t);
+      tl.fromTo(`#${ch}`, { scaleY: 0.92, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)" }, t);
+    };
+    const cam = (t, s, px, py, d = 0.35, ease = "power3.out") =>
+      tl.to("#cta-cam", { scale: s, x: 540 - px * s, y: 960 - py * s, duration: d, ease }, t);
+    const camSet = (t, s, px, py) => tl.set("#cta-cam", { scale: s, x: 540 - px * s, y: 960 - py * s }, t);
+    const stampIn = (s, t, r = -6) => tl.fromTo(s, { scale: 2.6, rotation: r - 18, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: 0.18, ease: "power4.in" }, t);
+    const boil = () => { for (let i = 0, t = 0; t < D; i++, t = i / 8) tl.set("#wob-cta-t", { attr: { seed: 1 + (i % 6) } }, t); };
+    const burst = (sel, t) => document.querySelectorAll(sel).forEach((el, i) => {
+      const dx = +el.dataset.dx, dy = +el.dataset.dy, r = +el.dataset.r;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 }, { x: dx, y: dy, rotation: r, scale: 1, duration: 0.45, ease: "power3.out" }, t + i * 0.008);
+      tl.to(el, { y: dy + 300, rotation: r + 180, opacity: 0, duration: 0.9, ease: "power1.in" }, t + 0.45 + i * 0.008);
+    });
+    tl.set("#cta-cam", { transformOrigin: "0 0" }, 0);
+    boil();
+
+    tl.fromTo("#ct-date", { scale: 2.4, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.25, ease: "back.out(2)" }, 0);
+    pop("#ct-sub", 0.25, 0, 0.25);
+    pop("#ct-link", 1.1, -3, 0.28);
+    tl.fromTo("#ct-link", { y: 0 }, { y: -12, duration: 0.3, yoyo: true, repeat: 5, ease: "sine.inOut" }, 1.4);
+    tl.fromTo("#ct-slice", { x: -500, rotation: -30 }, { x: 0, rotation: -6, duration: 0.35, ease: "back.out(1.6)" }, 0.35);
+    tl.fromTo("#ct-ck", { y: 500 }, { y: 0, duration: 0.3, ease: "back.out(1.8)" }, 0.4);
+    hop("#ct-ck", 0.9, 60); hop("#ct-ck", 1.3, 50);
+
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

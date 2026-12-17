@@ -1,0 +1,16 @@
+{
+  "name": "patxiscake-reels",
+  "version": "1.0.0",
+  "description": "Crea reels animados de Patxiscake (HyperFrames + voz de ElevenLabs con la clave de cada persona).",
+  "author": { "name": "Patxiscake" },
+  "keywords": ["patxiscake", "reels", "hyperframes", "instagram"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Patxiscake Reels",
+    "shortDescription": "Reels animados de Patxiscake",
+    "longDescription": "Guion, escenas, voz y render de los reels de Instagram de Patxiscake, con la biblioteca de personajes y la guía de estilo del equipo. Cada persona usa su propia clave de ElevenLabs.",
+    "developerName": "Patxiscake",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"]
+  }
+}

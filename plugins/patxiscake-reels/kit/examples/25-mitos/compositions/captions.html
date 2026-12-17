@@ -1,0 +1,69 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+    @font-face { font-family: "Gaegu"; src: url("assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 90px; top: 250px; width: 870px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+    .chip { display: inline-block; font-family: "Gaegu", sans-serif; font-weight: 700; font-size: 50px; line-height: 1; padding: 6px 24px 12px; border: 5px solid #241a14; border-radius: 22px 30px 18px 32px / 28px 18px 32px 22px; color: #241a14; transform: rotate(-3deg); }
+    .cap-in { display: inline-block; font-family: "Pretendard", sans-serif; font-weight: 900; font-size: 88px; line-height: 1.16; letter-spacing: -0.02em; color: #ffffff; -webkit-text-stroke: 17px #241a14; paint-order: stroke fill; word-break: keep-all; filter: drop-shadow(0 8px 0 rgba(36,26,20,0.22)); }
+    .cap-in em { font-style: normal; color: #f08a24; }
+    .cap-in.narr { color: #fff6d8; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="c01" class="cap clip" data-start="0" data-duration="2.901" data-track-index="2">
+      <span id="c01-in" class="cap-in">바스크 치즈케이크에 대한 <em>오해</em>, 풀어 드릴게요!</span>
+    </div>
+    <div id="c02" class="cap clip" data-start="2.901" data-duration="2.059" data-track-index="2">
+      <span id="c02-in" class="cap-in"><em>진실</em>일까요, <em>오해</em>일까요?</span>
+    </div>
+    <div id="c03" class="cap clip" data-start="4.96" data-duration="1.627" data-track-index="2">
+      <span id="c03-in" class="cap-in">하나, 속이 <em>덜&nbsp;익었다</em>?</span>
+    </div>
+    <div id="c04" class="cap clip" data-start="6.587" data-duration="3.53" data-track-index="2">
+      <span id="c04-in" class="cap-in"><em>오해</em>! 일부러 <em>크리미하게</em> 굽는 거예요</span>
+    </div>
+    <div id="c05" class="cap clip" data-start="10.117" data-duration="2.345" data-track-index="2">
+      <span id="c05-in" class="cap-in">둘, 윗면 색은 <em>실수</em>다?</span>
+    </div>
+    <div id="c06" class="cap clip" data-start="12.462" data-duration="3.103" data-track-index="2">
+      <span id="c06-in" class="cap-in"><em>오해</em>! 센 불에서 생긴 <em>캐러멜&nbsp;색</em>이에요</span>
+    </div>
+    <div id="c07" class="cap clip" data-start="15.565" data-duration="2.08" data-track-index="2">
+      <span id="c07-in" class="cap-in">셋, <em>일본</em>에서 온 디저트다?</span>
+    </div>
+    <div id="c08" class="cap clip" data-start="17.645" data-duration="2.921" data-track-index="2">
+      <span id="c08-in" class="cap-in"><em>오해</em>! 고향은 스페인 <em>산세바스티안</em>이에요</span>
+    </div>
+    <div id="c09" class="cap clip" data-start="20.566" data-duration="2.4" data-track-index="2">
+      <span id="c09-in" class="cap-in">넷, 만들기 <em>엄청&nbsp;어렵다</em>?</span>
+    </div>
+    <div id="c10" class="cap clip" data-start="22.966" data-duration="3.933" data-track-index="2">
+      <span id="c10-in" class="cap-in"><em>반은&nbsp;진실</em>! 재료는 단순, <em>불&nbsp;조절</em>이 핵심</span>
+    </div>
+    <div id="c11" class="cap clip" data-start="26.899" data-duration="1.729" data-track-index="2">
+      <span id="c11-in" class="cap-in">몇 개나 <em>알고</em> 있었어요?</span>
+    </div>
+    <div id="c12" class="cap clip" data-start="28.628" data-duration="1.365" data-track-index="2">
+      <span id="c12-in" class="cap-in"><em>댓글</em>로 알려주세요!</span>
+    </div>
+    <div id="c13" class="cap clip" data-start="29.993" data-duration="3.288" data-track-index="2">
+      <span id="c13-in" class="cap-in">오해 없이 <em>진짜&nbsp;그대로</em>, 빠치즈케이크!</span>
+    </div>
+    <div id="c14" class="cap clip" data-start="33.281" data-duration="2.321" data-track-index="2">
+      <span id="c14-in" class="cap-in"><em>12월&nbsp;16일</em> 판매 오픈!</span>
+    </div>
+    <div id="c15" class="cap clip" data-start="35.602" data-duration="3.707" data-track-index="2">
+      <span id="c15-in" class="cap-in"><em>팔로우</em>하고 <em>프로필&nbsp;링크</em>에서 만나요!</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll("#root .cap").forEach((el) => {
+      const t = parseFloat(el.dataset.start);
+      tl.fromTo(el.querySelector(".cap-in"), { scale: t === 0 ? 1 : 0.8, y: t === 0 ? 0 : 20 }, { scale: 1, y: 0, duration: 0.2, ease: "back.out(2.6)" }, t);
+      const chip = el.querySelector(".chip");
+      if (chip) tl.fromTo(chip, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(3)" }, t);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

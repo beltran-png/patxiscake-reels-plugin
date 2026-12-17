@@ -1,0 +1,99 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+    @font-face { font-family: "Gaegu"; src: url("assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Gaegu", "Pretendard", sans-serif; color: #3a2418; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .mk { filter: url(#wob-w2); }
+    .ch { position: absolute; width: 0; height: 0; }
+    .ch .pose { position: absolute; bottom: 0; left: 0; translate: -50% 0; width: auto; opacity: 0; transform-origin: 50% 100%; }
+    .ch .pose.on { opacity: 1; }
+    .sp { position: absolute; display: block; }
+    .stk, .badge, .bub {
+      position: absolute; border: 5px solid #3a2418; font-family: "Gaegu", sans-serif; font-weight: 700; color: #3a2418;
+      box-shadow: 6px 7px 0 rgba(58, 36, 24, 0.2);
+      background-image: repeating-linear-gradient(-32deg, rgba(255,255,255,0.3) 0 4px, rgba(255,255,255,0) 4px 11px);
+      -webkit-text-stroke: 1.4px #3a2418;
+    }
+    .stk { padding: 4px 30px 10px; border-radius: 22px 32px 18px 34px / 30px 18px 34px 22px; font-size: 64px; line-height: 1.05; white-space: nowrap; }
+    .bub { background-color: #ffffff; padding: 8px 40px 16px; border-radius: 60px 70px 56px 72px / 70px 56px 72px 60px; font-size: 80px; line-height: 1.05; white-space: nowrap; }
+    .bub::after { content: ""; position: absolute; left: 70px; bottom: -42px; width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-top: 42px solid #3a2418; }
+    .bub.r::after { left: auto; right: 70px; }
+    .y { background-color: #ffe27a; } .p { background-color: #ffc4cf; } .m { background-color: #bfeccf; }
+    .l { background-color: #d9c8f5; } .b { background-color: #bfe0f7; } .w { background-color: #ffffff; } .o { background-color: #ffcf9a; }
+    .mark { position: absolute; font-family: "Gaegu", sans-serif; font-weight: 700; color: #e8432c; -webkit-text-stroke: 2px #3a2418; line-height: 1; }
+    .big { position: absolute; font-family: "Gaegu", sans-serif; font-weight: 700; line-height: 1; color: #f08a24; -webkit-text-stroke: 5px #3a2418; white-space: nowrap; text-align: center; }
+    .stamp { position: absolute; border: 9px solid #e8432c; color: #e8432c; font-family: "Gaegu", sans-serif; font-weight: 700; padding: 0 30px 8px; border-radius: 18px; line-height: 1.05; white-space: nowrap; background: rgba(255,250,241,0.92); }
+    .ink { fill: none; stroke: #3a2418; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .red { fill: none; stroke: #e8432c; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+
+  </style>
+  <div id="root" data-composition-id="w2" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="wob-w2" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence id="wob-w2-t" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" /><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+    <div class="vid" style="background: #cdeefa"></div>
+    <div class="cam" id="w2-cam">
+      <div class="stk p mk" id="b-w" style="left: 120px; top: 650px; font-size: 110px; opacity: 0;">보초 <span style="font-size: 0.55em; color: #8a5428">Botxo</span></div><div class="stk w mk" id="b-wm" style="left: 160px; top: 820px; font-size: 56px; opacity: 0;">= 빌바오의 별명</div>
+      <svg id="b-hl" class="mk" viewBox="0 0 900 360" style="position: absolute; left: 90px; top: 1000px; width: 900px; height: 360.0px; opacity: 0;" data-layout-ignore>
+  <path d="M0 300 Q 120 40 300 150 Q 450 20 600 150 Q 780 40 900 300 Z" fill="#8fcf9a" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M220 300 Q 450 190 680 300 Z" fill="#cfe9c4" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="380" y="200" width="40" height="70" fill="#fff3df" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="440" y="180" width="44" height="90" fill="#ffcf9a" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="500" y="210" width="36" height="60" fill="#fff3df" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <img class="sp" id="b-pin" src="assets/sprites/prop-pin.png" style="left: 470px; top: 960px; width: 120px; opacity: 0;" alt="" />
+      <div class="stk m mk" id="b-l" style="left: 130px; top: 1400px; font-size: 52px; opacity: 0;">움푹한 곳 = 보초</div>
+      <div class="ch" id="b-ca" style="left: 870px; top: 1640px; opacity: 0"><img class="pose on" id="b-ca-talk" src="assets/sprites/cake-talk.png" style="height: 260px" alt="" /><img class="pose" id="b-ca-point" src="assets/sprites/cake-point.png" style="height: 260px" alt="" /></div>
+      <svg viewBox="0 0 900 200" style="position: absolute; left: 90px; top: 1140px; width: 900px; height: 200px" data-layout-ignore><path id="b-arc" class="red" d="M120 20 Q 450 260 780 20" style="opacity: 0"/></svg>
+    </div>
+  </div>
+  <script>
+    /*CUES:START (generado por tools/make-dialogue.mjs) */
+    const T = {"c05":0.12,"c06":2.386};
+    const E = {"c05":2.172,"c06":4.521};
+    const D = 4.615;
+    /*CUES:END*/
+    const tl = gsap.timeline({ paused: true });
+    const pop = (s, t, r = 0, d = 0.3) =>
+      tl.fromTo(s, { scale: 0, rotation: r - 14, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: d, ease: "back.out(2.4)" }, t);
+    const out = (s, t, d = 0.16) => tl.to(s, { scale: 0, opacity: 0, duration: d, ease: "back.in(2)" }, t);
+    const loop = (s, t0, t1, from, to, per) => {
+      if (t1 - t0 < 0.2) return;
+      const n = Math.max(1, Math.round((t1 - t0) / per));
+      tl.fromTo(s, from, { ...to, duration: (t1 - t0) / n, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: false }, t0);
+    };
+    const sway = (s, t0, t1, amp = 3, per = 0.45) => loop(s, t0, t1, { rotation: -amp }, { rotation: amp }, per);
+    const talk = (s, t0, t1, per = 0.15) => loop(s, t0, t1, { scaleY: 1, scaleX: 1 }, { scaleY: 0.955, scaleX: 1.03 }, per);
+    const bob = (s, t0, t1, h = 10, per = 0.5) => loop(s, t0, t1, { y: 0 }, { y: -h }, per);
+    const hop = (s, t, h = 50) => tl.fromTo(s, { y: 0 }, { y: -h, duration: 0.13, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, t);
+    const shake = (s, t, a = 16, d = 0.36) => {
+      const k = 8;
+      for (let i = 0; i < k; i++) tl.to(s, { x: (i % 2 ? -a : a) * (1 - i / k), duration: d / k, ease: "none" }, t + (i * d) / k);
+      tl.to(s, { x: 0, duration: 0.04 }, t + d);
+    };
+    const pose = (ch, name, t) => {
+      tl.set(`#${ch} .pose`, { opacity: 0 }, t).set(`#${ch}-${name}`, { opacity: 1 }, t);
+      tl.fromTo(`#${ch}`, { scaleY: 0.92, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)", immediateRender: false }, t);
+    };
+    const upIn = (s, t, d = 0.26) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { y: 600 }, { y: 0, duration: d, ease: "back.out(1.7)", immediateRender: false }, t); };
+    const sideIn = (s, t, dx = -600, d = 0.26) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { x: dx }, { x: 0, duration: d, ease: "back.out(1.6)", immediateRender: false }, t); };
+    const cam = (t, s, px, py, d = 0.35, ease = "power3.out") =>
+      tl.to("#w2-cam", { scale: s, x: 540 - px * s, y: 960 - py * s, duration: d, ease }, t);
+    const stampIn = (s, t, r = -6) => tl.fromTo(s, { scale: 2.6, rotation: r - 18, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: 0.18, ease: "power4.in" }, t);
+    const draw = (s, t, d = 0.35) => document.querySelectorAll(s).forEach((p) => {
+      const L = p.getTotalLength();
+      tl.set(p, { strokeDasharray: L, strokeDashoffset: L }, 0).set(p, { opacity: 1 }, t).to(p, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
+    });
+    const boil = () => { for (let i = 0, t = 0; t < D; i++, t = i / 8) tl.set("#wob-w2-t", { attr: { seed: 1 + (i % 6) } }, t); };
+    const punch = (t = 0, k = 0.07) => tl.fromTo("#w2-cam", { scale: 1 + k, x: -540 * k, y: -960 * k }, { scale: 1, x: 0, y: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, t);
+    const whip = (s, t, dx = 1400, d = 0.22) => tl.to(s, { x: dx, rotation: dx > 0 ? 12 : -12, duration: d, ease: "power2.in" }, t);
+    tl.set("#w2-cam", { transformOrigin: "0 0" }, 0);
+    if (document.getElementById("w2-bg")) tl.fromTo("#w2-bg", { scale: 1.0, transformOrigin: "50% 60%" }, { scale: 1.09, duration: D, ease: "none" }, 0);
+    boil();
+    punch(0);
+    tl.fromTo("#b-w", { scale: 2.2, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.2, ease: "power4.in" }, 0.05); pop("#b-wm", 0.05 + 0.5, 2, 0.24);
+    tl.set("#b-hl", { opacity: 1 }, 0.3); tl.fromTo("#b-hl", { y: 500 }, { y: 0, duration: 0.35, ease: "back.out(1.4)", immediateRender: false }, 0.3);
+    tl.set("#b-pin", { opacity: 1 }, 0.9); tl.fromTo("#b-pin", { y: -400 }, { y: 0, duration: 0.3, ease: "bounce.out", immediateRender: false }, 0.9);
+    draw("#b-arc", T.c06 + 0.3, 0.6);
+    pop("#b-l", T.c06 + 1.4, -3, 0.24);
+    upIn("#b-ca", 0.3); pose("b-ca", "point", T.c06 + 1.4); hop("#b-ca", T.c06 + 1.45, 40);
+    window.__timelines["w2"] = tl;
+  </script>
+</template>

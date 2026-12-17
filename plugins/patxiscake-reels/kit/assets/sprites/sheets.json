@@ -1,0 +1,469 @@
+{
+  "_doc": "Fuente única del sistema de sprite sheets. tools/cut_sheets.py recorta y nombra con esto; tools/sheets_doc.py genera con esto la sección «Hojas» de PROMPT-sprite-sheets.md. Para cambiar una hoja: edita aquí y ejecuta `python3 tools/sheets_doc.py`. Los nombres de salida son <prefix>-<name>.png en assets/sprites/cut/. Las celdas llamadas «anchor» solo sirven de escala y no se guardan.",
+  "version": 2,
+  "prefixes": {
+    "character": "{character}",
+    "face": "{character}-face",
+    "group": "group",
+    "extra": "extra",
+    "prop": "prop",
+    "sticker": "sticker",
+    "background": "bg"
+  },
+  "pose_sets": {
+    "human-a": [
+      {"name": "idle", "prompt": "idle: standing relaxed, arms down, gentle smile, exactly like the reference"},
+      {"name": "talk", "prompt": "talking to the viewer: mouth open, one hand raised palm up"},
+      {"name": "wave", "prompt": "waving hello with one hand high, big smile"},
+      {"name": "point", "prompt": "pointing with the whole arm towards the viewer's right, body turned slightly, explaining face"},
+      {"name": "idea", "prompt": "index finger up, eyebrows raised, 'I've got an idea!' face"},
+      {"name": "present", "prompt": "presenting: both open palms held out towards the viewer's right, as if showing a product, proud smile"},
+      {"name": "surprised", "prompt": "surprised: both hands up by the face, mouth a big 'O', eyes wide"},
+      {"name": "think", "prompt": "thinking: one hand on the chin, eyes looking up"},
+      {"name": "cheer", "prompt": "cheering: jumping with both arms up, feet off the ground, eyes happily closed"},
+      {"name": "thumbs-up", "prompt": "thumbs up and a wink"},
+      {"name": "worried", "prompt": "worried: hands clasped, wavy mouth (no sweat drop, we add it)"},
+      {"name": "walk", "prompt": "walking, side view facing the viewer's right, mid-step", "facing": "right"}
+    ],
+    "human-b": [
+      {"name": "anchor", "prompt": "idle, identical to the reference (scale reference only)"},
+      {"name": "plate", "prompt": "holding an EMPTY white plate at chest height with both hands, smiling"},
+      {"name": "plate-offer", "prompt": "3/4 view facing the viewer's right, offering an EMPTY white plate forward with both hands", "facing": "right"},
+      {"name": "box-hold", "prompt": "holding a plain black gift box (no logo) in front of the chest with both hands, happy"},
+      {"name": "box-give", "prompt": "3/4 view facing the viewer's right, holding the same black gift box out with both hands, giving it as a present, slight bow", "facing": "right"},
+      {"name": "yum", "prompt": "eyes closed in bliss, both hands on the cheeks, little smile, as if tasting something delicious (no food drawn)"},
+      {"name": "spoon", "prompt": "holding an EMPTY wooden spoon near the mouth, eyes closed, tasting face"},
+      {"name": "phone", "prompt": "looking down at a smartphone with a blank light-grey screen, held with both hands, excited"},
+      {"name": "sign", "prompt": "holding a blank white sign (an empty rectangle with a dark outline) above the head with both arms"},
+      {"name": "mitts", "prompt": "wearing thick oven mitts, holding an EMPTY round cake tin lined with crumpled parchment paper"},
+      {"name": "run", "prompt": "running fast, side view facing the viewer's right, arms pumping", "facing": "right"},
+      {"name": "bow", "prompt": "polite Korean bow: upper body bent forward about 45 degrees, hands at the sides, eyes closed"}
+    ],
+    "human-face": [
+      {"name": "smile", "prompt": "gentle smile"},
+      {"name": "laugh", "prompt": "laughing, eyes closed, mouth wide open"},
+      {"name": "talk", "prompt": "talking, mouth half open, eyebrows up"},
+      {"name": "wink", "prompt": "wink with a small grin"},
+      {"name": "surprised", "prompt": "surprised, eyes wide, mouth 'O'"},
+      {"name": "shocked", "prompt": "shocked: face turning pale blue at the top, mouth hanging open, dot pupils"},
+      {"name": "heart-eyes", "prompt": "heart-shaped eyes, blushing, dreamy smile"},
+      {"name": "star-eyes", "prompt": "sparkling star-shaped eyes, excited open smile"},
+      {"name": "happy-tears", "prompt": "touched, happy tears streaming, wobbly smile"},
+      {"name": "sad", "prompt": "sad, droopy eyebrows, small frown"},
+      {"name": "pout", "prompt": "pouting, cheeks puffed, grumpy-cute"},
+      {"name": "sleepy", "prompt": "sleepy, eyes half closed, small yawn"}
+    ],
+    "mascot-a": [
+      {"name": "anchor", "prompt": "idle, identical to the first pose of the reference (scale reference only)"},
+      {"name": "talk", "prompt": "talking, mouth open, one tiny arm raised"},
+      {"name": "hat-lift", "prompt": "lifting its brown txapela with one hand to say hello"},
+      {"name": "wink", "prompt": "winking with the tongue out playfully"},
+      {"name": "point", "prompt": "pointing with one tiny arm towards the viewer's right, explaining face"},
+      {"name": "think", "prompt": "thinking, tiny hand on the chin, eyes looking up"},
+      {"name": "shy", "prompt": "shy, both tiny hands on the cheeks, big blush"},
+      {"name": "proud", "prompt": "proud, hands on hips, chest out, eyes closed, confident smile"},
+      {"name": "sleepy", "prompt": "sleepy, eyes closed, slightly tilted, peaceful"},
+      {"name": "cry", "prompt": "crying funny cartoon tears in two streams, mouth wobbly"},
+      {"name": "run", "prompt": "running, side view facing the viewer's right, little legs blurred", "facing": "right"},
+      {"name": "sit", "prompt": "sitting on the ground, legs stretched forward, relaxed smile"}
+    ],
+    "mascot-b": [
+      {"name": "anchor", "prompt": "idle, identical to the first pose of the reference (scale reference only)"},
+      {"name": "sign", "prompt": "holding a blank white sign (empty rectangle) above its head with both arms"},
+      {"name": "box-peek", "prompt": "peeking out of an open plain black gift box, only the top half visible"},
+      {"name": "box-carry", "prompt": "carrying a plain black gift box bigger than itself, wobbling, determined face"},
+      {"name": "plate-sit", "prompt": "sitting on an EMPTY white plate, happy"},
+      {"name": "suitcase", "prompt": "side view facing the viewer's right, pulling a small brown suitcase, excited", "facing": "right"},
+      {"name": "calendar", "prompt": "hugging a blank calendar page (red top band, no numbers), excited"},
+      {"name": "popper", "prompt": "pulling a party popper, a burst of confetti doodles coming out"},
+      {"name": "megaphone", "prompt": "shouting happily into a small megaphone"},
+      {"name": "magnifier", "prompt": "holding a big magnifying glass like a detective, one eye big through the lens"},
+      {"name": "xmas", "prompt": "wearing a red knitted scarf, a sprig of holly on its txapela, cheering"},
+      {"name": "ice", "prompt": "hugging a blue ice pack, chilly but happy face"}
+    ]
+  },
+  "sheets": [
+    {
+      "id": "mascot-v2", "file": "mascot-v2.png", "status": "hecha",
+      "title": "Mascota v2 (ChatGPT, aprobada el 11 dic 2026)",
+      "kind": "character", "character": "mascot", "grid": [6, 1], "anchor": "idle",
+      "priority": 0, "wave": 0, "chat": "-", "attach": [],
+      "intro": "Ya generada; no se vuelve a pedir.",
+      "cells": [
+        {"name": "idle", "prompt": "front, idle smile"},
+        {"name": "wave", "prompt": "waving"},
+        {"name": "happy", "prompt": "happy, eyes closed"},
+        {"name": "jump", "prompt": "jumping with joy"},
+        {"name": "surprised", "prompt": "surprised"},
+        {"name": "heart-eyes", "prompt": "heart eyes"}
+      ]
+    },
+
+    {
+      "id": "patxi-a", "file": "patxi-a.png", "title": "Patxi · poses básicas",
+      "kind": "character", "character": "patxi", "grid": [6, 2], "anchor": "idle",
+      "priority": 1, "wave": 1, "chat": "patxi",
+      "attach": ["assets/characters/patxi.png", "assets/characters/lineup-actual.png"],
+      "intro": "PATXI full-body pose sheet. Keep his lavender round glasses visible in every pose, including the side view.",
+      "cells": "@human-a"
+    },
+    {
+      "id": "mascot-a", "file": "mascot-a.png", "title": "Mascota · poses nuevas",
+      "kind": "character", "character": "mascot", "grid": [6, 2], "anchor": "anchor",
+      "priority": 2, "wave": 1, "chat": "mascota",
+      "attach": ["assets/sprites/mascot-v2.png"],
+      "intro": "MASCOT pose sheet. Same mascot as the attached sheet: same shape, colours, caramelised top and tilted brown txapela in every pose.",
+      "cells": "@mascot-a"
+    },
+    {
+      "id": "props-gift", "file": "props-gift.png", "title": "Atrezo · regalo, envío, lanzamiento y Navidad",
+      "kind": "prop", "grid": [6, 4],
+      "priority": 3, "wave": 1, "chat": "atrezo",
+      "attach": ["assets/characters/lineup-actual.png"],
+      "intro": "PROPS sheet: gift box, delivery, launch day and Christmas objects. Each object alone, drawn front or 3/4 view.",
+      "cells": [
+        {"name": "box-closed", "prompt": "plain black gift box with lid, 3/4 view, no logo"},
+        {"name": "box-open", "prompt": "the same black box open, lid off, empty inside lined with white parchment"},
+        {"name": "box-lid", "prompt": "the black lid alone, tilted"},
+        {"name": "box-ribbon", "prompt": "the black box tied with a cream satin ribbon bow"},
+        {"name": "box-stack", "prompt": "three black boxes stacked, slightly uneven"},
+        {"name": "shopping-bag", "prompt": "black paper shopping bag with rope handles, blank"},
+        {"name": "ribbon-bow", "prompt": "cream satin ribbon bow alone"},
+        {"name": "gift-tag", "prompt": "blank kraft paper gift tag with a string"},
+        {"name": "kraft-wrap", "prompt": "folded sheet of kraft wrapping paper"},
+        {"name": "ice-pack", "prompt": "blue gel ice pack with frost"},
+        {"name": "cooler-box", "prompt": "white insulated delivery box, blank"},
+        {"name": "truck", "prompt": "small delivery truck, side view facing the viewer's right, blank sides", "facing": "right"},
+        {"name": "phone", "prompt": "smartphone, front view, blank light-grey screen"},
+        {"name": "calendar", "prompt": "blank tear-off calendar page with a red top band, no numbers"},
+        {"name": "alarm-clock", "prompt": "round twin-bell alarm clock, no numbers on the face"},
+        {"name": "party-popper", "prompt": "party popper cone, unexploded"},
+        {"name": "confetti", "prompt": "burst of pastel confetti pieces and streamers as one compact cluster"},
+        {"name": "megaphone", "prompt": "small megaphone"},
+        {"name": "magnifier", "prompt": "magnifying glass"},
+        {"name": "xmas-tree", "prompt": "small decorated Christmas tree with a star on top"},
+        {"name": "wreath", "prompt": "Christmas wreath with a red bow"},
+        {"name": "santa-hat", "prompt": "Santa hat alone"},
+        {"name": "presents", "prompt": "pile of three wrapped presents in pastel paper with ribbons"},
+        {"name": "crown", "prompt": "small golden crown"}
+      ]
+    },
+    {
+      "id": "team-a", "file": "team-a.png", "title": "Equipo · momentos 1",
+      "kind": "group", "grid": [3, 2],
+      "priority": 4, "wave": 1, "chat": "equipo",
+      "attach": ["assets/characters/lineup-actual.png", "assets/sprites/mascot-v2.png"],
+      "intro": "TEAM MOMENTS sheet. Each cell is one separate group scene with the cast at the same scale as the pose sheets. Keep heights: Yuki = Rafa tallest, Patxi = Marc a bit shorter, mascot about 60% of Yuki.",
+      "cells": [
+        {"name": "all-wave", "prompt": "Yuki, Patxi, Marc and Rafa standing in a row in that order, with the mascot at the right end, all waving"},
+        {"name": "highfive", "prompt": "Patxi and Marc high-fiving, jumping a little"},
+        {"name": "box-carry", "prompt": "Yuki and Rafa carrying one big plain black box together, side by side"},
+        {"name": "plate-around", "prompt": "the four friends huddled around an EMPTY white plate that Patxi holds, all excited"},
+        {"name": "suitcase", "prompt": "Patxi pulling a suitcase and waving goodbye, the mascot sitting on top of the suitcase"},
+        {"name": "mascot-on-head", "prompt": "the mascot sitting on Patxi's head, both smiling at the viewer"}
+      ]
+    },
+    {
+      "id": "patxi-b", "file": "patxi-b.png", "title": "Patxi · acciones con atrezo",
+      "kind": "character", "character": "patxi", "grid": [6, 2], "anchor": "anchor",
+      "priority": 5, "wave": 1, "chat": "patxi",
+      "attach": ["assets/characters/patxi.png", "assets/sprites/patxi-a.png"],
+      "intro": "PATXI action sheet, same scale as his pose sheet. Keep his lavender round glasses in every pose.",
+      "cells": "@human-b"
+    },
+    {
+      "id": "bg-a", "file": "bg-a.png", "title": "Fondos 1 · obrador, café y Seúl de noche",
+      "kind": "background", "grid": [3, 1],
+      "priority": 6, "wave": 1, "chat": "fondos",
+      "attach": ["assets/characters/lineup-actual.png"],
+      "intro": "BACKGROUND sheet: 3 separate tall portrait 9:16 panels side by side, separated by wide white gutters. Empty scenes, no people. Simple, flat, uncluttered; keep the top third calm (plain wall or sky) for big captions and leave an empty floor area in the lower half where characters will stand.",
+      "cells": [
+        {"name": "kitchen", "prompt": "cosy small bakery kitchen: deck oven on the left, steel work table, shelves with bowls, warm cream walls"},
+        {"name": "cafe", "prompt": "small specialty café counter with an espresso machine and an EMPTY glass display fridge, wooden counter"},
+        {"name": "seoul-night", "prompt": "Seoul side street at night: soft navy sky with a few stars and a moon, low-rise shops with warm windows and blank signs"}
+      ]
+    },
+    {
+      "id": "marc-a", "file": "marc-a.png", "title": "Marc · poses básicas",
+      "kind": "character", "character": "marc", "grid": [6, 2], "anchor": "idle",
+      "priority": 7, "wave": 1, "chat": "marc",
+      "attach": ["assets/characters/marc.png", "assets/sprites/patxi-a.png"],
+      "intro": "MARC full-body pose sheet, same poses and grid as the attached Patxi sheet. Keep his short beard and light-blue round glasses in every pose.",
+      "cells": "@human-a"
+    },
+    {
+      "id": "yuki-a", "file": "yuki-a.png", "title": "Yuki · poses básicas",
+      "kind": "character", "character": "yuki", "grid": [6, 2], "anchor": "idle",
+      "priority": 8, "wave": 1, "chat": "yuki",
+      "attach": ["assets/characters/yuki.png", "assets/sprites/patxi-a.png"],
+      "intro": "YUKI full-body pose sheet, same poses and grid as the attached Patxi sheet. Keep his brown towel over the shoulders and black long-sleeve top in every pose.",
+      "cells": "@human-a"
+    },
+    {
+      "id": "rafa-a", "file": "rafa-a.png", "title": "Rafa · poses básicas",
+      "kind": "character", "character": "rafa", "grid": [6, 2], "anchor": "idle",
+      "priority": 9, "wave": 1, "chat": "rafa",
+      "attach": ["assets/characters/rafa.png", "assets/sprites/patxi-a.png"],
+      "intro": "RAFA full-body pose sheet, same poses and grid as the attached Patxi sheet. Keep his curly hair, thick eyebrows and silver hoop earrings in every pose.",
+      "cells": "@human-a"
+    },
+
+    {
+      "id": "patxi-face", "file": "patxi-face.png", "title": "Patxi · expresiones (busto)",
+      "kind": "face", "character": "patxi", "grid": [4, 3],
+      "priority": 10, "wave": 2, "chat": "patxi",
+      "attach": ["assets/characters/patxi.png", "assets/sprites/patxi-a.png"],
+      "intro": "PATXI expression sheet: head-and-shoulders busts, front-facing, all the same size, cut off flat just below the shoulders. Glasses always visible; the eyes are drawn through the lavender lenses.",
+      "cells": "@human-face"
+    },
+    {
+      "id": "mascot-b", "file": "mascot-b.png", "title": "Mascota · atrezo y temas",
+      "kind": "character", "character": "mascot", "grid": [6, 2], "anchor": "anchor",
+      "priority": 11, "wave": 2, "chat": "mascota",
+      "attach": ["assets/sprites/mascot-v2.png", "assets/sprites/mascot-a.png"],
+      "intro": "MASCOT theme sheet, same mascot and scale as before. Objects are plain, with no text or logos.",
+      "cells": "@mascot-b"
+    },
+    {
+      "id": "props-bake", "file": "props-bake.png", "title": "Atrezo · obrador y horneado",
+      "kind": "prop", "grid": [5, 4],
+      "priority": 12, "wave": 2, "chat": "atrezo",
+      "attach": ["assets/characters/lineup-actual.png", "assets/sprites/props-gift.png"],
+      "intro": "PROPS sheet: bakery and baking-process objects, same style and scale as the attached props sheet. Containers are seen from the side so their contents are not visible.",
+      "cells": [
+        {"name": "oven-closed", "prompt": "deck oven, closed, steel front with a small window"},
+        {"name": "oven-open", "prompt": "the same deck oven open, warm orange glow inside, empty"},
+        {"name": "mixing-bowl", "prompt": "steel mixing bowl from the side with a whisk sticking out, contents not visible"},
+        {"name": "whisk", "prompt": "balloon whisk"},
+        {"name": "cream-cheese", "prompt": "foil-wrapped block of cream cheese, blank"},
+        {"name": "eggs", "prompt": "three eggs"},
+        {"name": "sugar-bag", "prompt": "paper sugar bag, blank"},
+        {"name": "cream-carton", "prompt": "carton of cream, blank"},
+        {"name": "cake-tin", "prompt": "EMPTY round springform tin lined with crumpled parchment paper"},
+        {"name": "parchment", "prompt": "crumpled sheet of white parchment paper"},
+        {"name": "timer", "prompt": "round kitchen timer, no numbers"},
+        {"name": "oven-mitts", "prompt": "pair of thick oven mitts"},
+        {"name": "cooling-rack", "prompt": "empty wire cooling rack"},
+        {"name": "spatula", "prompt": "silicone spatula"},
+        {"name": "wooden-spoon", "prompt": "wooden spoon"},
+        {"name": "cake-knife", "prompt": "cake knife"},
+        {"name": "plate", "prompt": "EMPTY white plate, 3/4 view"},
+        {"name": "fork", "prompt": "dessert fork"},
+        {"name": "coffee-cup", "prompt": "coffee cup on a saucer with three wavy steam lines"},
+        {"name": "apron", "prompt": "charcoal-grey apron hanging alone, like the team's"}
+      ]
+    },
+    {
+      "id": "bg-b", "file": "bg-b.png", "title": "Fondos 2 · Seúl de día, casa y tienda",
+      "kind": "background", "grid": [3, 1],
+      "priority": 13, "wave": 2, "chat": "fondos",
+      "attach": ["assets/characters/lineup-actual.png", "assets/sprites/bg-a.png"],
+      "intro": "BACKGROUND sheet, same format and style as the attached background sheet: 3 portrait 9:16 panels, white gutters, no people, calm top third, empty floor in the lower half.",
+      "cells": [
+        {"name": "seoul-day", "prompt": "Seoul side street by day: pale blue sky, low-rise shops, a few trees, blank signs"},
+        {"name": "apartment", "prompt": "cosy Korean apartment living room with a low table and a floor cushion, window with daylight"},
+        {"name": "shopfront", "prompt": "front of a small bakery shop with a striped awning, big window and a BLANK sign board"}
+      ]
+    },
+    {
+      "id": "bg-c", "file": "bg-c.png", "title": "Fondos 3 · Donostia y País Vasco",
+      "kind": "background", "grid": [3, 1],
+      "priority": 14, "wave": 2, "chat": "fondos",
+      "attach": ["assets/characters/lineup-actual.png", "assets/sprites/bg-a.png"],
+      "intro": "BACKGROUND sheet, same format and style as the attached background sheet. Basque Country / San Sebastián scenes with light blue and green tones.",
+      "cells": [
+        {"name": "donostia", "prompt": "San Sebastián old-town street: narrow stone street, tall buildings with wooden balconies and flower pots, blank shop signs"},
+        {"name": "la-concha", "prompt": "La Concha bay: calm sea, golden sand, white railing, green island and hills in the distance"},
+        {"name": "basque-hills", "prompt": "green Basque hills with a white stone farmhouse (caserío) with red roof, a few sheep, soft clouds"}
+      ]
+    },
+    {
+      "id": "stickers-a", "file": "stickers-a.png", "title": "Pegatinas · efectos y anotaciones",
+      "kind": "sticker", "grid": [6, 4],
+      "priority": 15, "wave": 2, "chat": "atrezo",
+      "attach": ["assets/characters/lineup-actual.png"],
+      "intro": "STICKER & EFFECT DOODLES sheet: cartoon effect marks in the same wobbly marker line, each one a compact separate cluster. Punctuation marks are drawn as doodle shapes; no letters or digits.",
+      "cells": [
+        {"name": "heart", "prompt": "red heart"},
+        {"name": "hearts", "prompt": "three small pink hearts in a cluster"},
+        {"name": "sparkle", "prompt": "one four-point yellow sparkle"},
+        {"name": "sparkles", "prompt": "cluster of three sparkles"},
+        {"name": "starburst", "prompt": "empty spiky starburst 'pop' shape, yellow with dark outline"},
+        {"name": "exclaim", "prompt": "two exclamation marks as doodle strokes"},
+        {"name": "question", "prompt": "question mark as a doodle stroke"},
+        {"name": "sweat", "prompt": "light blue sweat drop"},
+        {"name": "tear", "prompt": "single tear drop"},
+        {"name": "anger", "prompt": "cartoon anger vein mark (red cross shape)"},
+        {"name": "steam", "prompt": "three wavy steam lines"},
+        {"name": "flame", "prompt": "small cartoon flame (for a 'burnt' joke)"},
+        {"name": "smoke", "prompt": "small grey puff of smoke"},
+        {"name": "dust", "prompt": "motion dust cloud puffs for running"},
+        {"name": "speed-lines", "prompt": "four horizontal speed lines"},
+        {"name": "sleep-lines", "prompt": "three wavy sleep lines rising, no letters"},
+        {"name": "music", "prompt": "two music notes"},
+        {"name": "bulb", "prompt": "glowing light bulb"},
+        {"name": "check", "prompt": "green check mark"},
+        {"name": "x", "prompt": "red X made of two marker strokes"},
+        {"name": "circle", "prompt": "red hand-drawn circle loop, open in the middle"},
+        {"name": "arrow-curved", "prompt": "red curved arrow"},
+        {"name": "arrow-squiggly", "prompt": "orange squiggly arrow"},
+        {"name": "highlight", "prompt": "yellow highlighter swipe"}
+      ]
+    },
+    {
+      "id": "team-b", "file": "team-b.png", "title": "Equipo · momentos 2",
+      "kind": "group", "grid": [3, 2],
+      "priority": 16, "wave": 2, "chat": "equipo",
+      "attach": ["assets/characters/lineup-actual.png", "assets/sprites/team-a.png"],
+      "intro": "TEAM MOMENTS sheet 2, same scale and style as the attached team sheet.",
+      "cells": [
+        {"name": "bow-thanks", "prompt": "Yuki, Patxi, Marc and Rafa bowing together in a row, the mascot bowing at the end"},
+        {"name": "christmas", "prompt": "the four friends in red and green knitted scarves cheering, the mascot with holly on its txapela"},
+        {"name": "launch-cheer", "prompt": "the four friends cheering with party poppers, confetti doodles flying, the mascot jumping"},
+        {"name": "selfie", "prompt": "Patxi holding a phone up for a group selfie, the others making V signs, the mascot in front"},
+        {"name": "handshake", "prompt": "Marc shaking hands with a friendly Korean café owner (woman, short bob hair, mustard apron), both smiling"},
+        {"name": "bake-line", "prompt": "Yuki opening a deck oven, Rafa holding an EMPTY baking tray, Patxi and Marc watching curiously"}
+      ]
+    },
+    {
+      "id": "marc-b", "file": "marc-b.png", "title": "Marc · acciones con atrezo",
+      "kind": "character", "character": "marc", "grid": [6, 2], "anchor": "anchor",
+      "priority": 17, "wave": 2, "chat": "marc",
+      "attach": ["assets/characters/marc.png", "assets/sprites/patxi-b.png"],
+      "intro": "MARC action sheet, same poses and grid as the attached Patxi action sheet. Keep his beard and light-blue round glasses.",
+      "cells": "@human-b"
+    },
+    {
+      "id": "yuki-b", "file": "yuki-b.png", "title": "Yuki · acciones con atrezo",
+      "kind": "character", "character": "yuki", "grid": [6, 2], "anchor": "anchor",
+      "priority": 18, "wave": 2, "chat": "yuki",
+      "attach": ["assets/characters/yuki.png", "assets/sprites/patxi-b.png"],
+      "intro": "YUKI action sheet, same poses and grid as the attached Patxi action sheet. Keep his towel over the shoulders.",
+      "cells": "@human-b"
+    },
+    {
+      "id": "rafa-b", "file": "rafa-b.png", "title": "Rafa · acciones con atrezo",
+      "kind": "character", "character": "rafa", "grid": [6, 2], "anchor": "anchor",
+      "priority": 19, "wave": 2, "chat": "rafa",
+      "attach": ["assets/characters/rafa.png", "assets/sprites/patxi-b.png"],
+      "intro": "RAFA action sheet, same poses and grid as the attached Patxi action sheet. Keep his curly hair and hoop earrings.",
+      "cells": "@human-b"
+    },
+
+    {
+      "id": "marc-face", "file": "marc-face.png", "title": "Marc · expresiones (busto)",
+      "kind": "face", "character": "marc", "grid": [4, 3],
+      "priority": 20, "wave": 3, "chat": "marc",
+      "attach": ["assets/characters/marc.png", "assets/sprites/patxi-face.png"],
+      "intro": "MARC expression sheet, same expressions, framing and grid as the attached Patxi expression sheet. Beard and light-blue glasses always visible.",
+      "cells": "@human-face"
+    },
+    {
+      "id": "yuki-face", "file": "yuki-face.png", "title": "Yuki · expresiones (busto)",
+      "kind": "face", "character": "yuki", "grid": [4, 3],
+      "priority": 21, "wave": 3, "chat": "yuki",
+      "attach": ["assets/characters/yuki.png", "assets/sprites/patxi-face.png"],
+      "intro": "YUKI expression sheet, same expressions, framing and grid as the attached Patxi expression sheet. Towel visible on the shoulders.",
+      "cells": "@human-face"
+    },
+    {
+      "id": "rafa-face", "file": "rafa-face.png", "title": "Rafa · expresiones (busto)",
+      "kind": "face", "character": "rafa", "grid": [4, 3],
+      "priority": 22, "wave": 3, "chat": "rafa",
+      "attach": ["assets/characters/rafa.png", "assets/sprites/patxi-face.png"],
+      "intro": "RAFA expression sheet, same expressions, framing and grid as the attached Patxi expression sheet. Curly hair and earrings visible.",
+      "cells": "@human-face"
+    },
+    {
+      "id": "props-world", "file": "props-world.png", "title": "Atrezo · viaje, Donostia, Seúl y B2B",
+      "kind": "prop", "grid": [5, 4],
+      "priority": 23, "wave": 3, "chat": "atrezo",
+      "attach": ["assets/characters/lineup-actual.png", "assets/sprites/props-gift.png"],
+      "intro": "PROPS sheet: travel, Basque Country, Seoul and café-business objects, same style and scale as the attached props sheet.",
+      "cells": [
+        {"name": "txapela", "prompt": "warm-brown Basque txapela (beret) alone, tiny stalk on top"},
+        {"name": "airplane", "prompt": "small cute airplane, side view facing the viewer's right", "facing": "right"},
+        {"name": "suitcase", "prompt": "brown suitcase with a handle"},
+        {"name": "passport", "prompt": "passport, blank cover"},
+        {"name": "ticket", "prompt": "plane ticket, blank"},
+        {"name": "map-pin", "prompt": "red map pin"},
+        {"name": "map", "prompt": "folded paper map, no labels"},
+        {"name": "globe", "prompt": "small desk globe"},
+        {"name": "lighthouse", "prompt": "small white lighthouse on a rock"},
+        {"name": "sailboat", "prompt": "small sailboat"},
+        {"name": "seagull", "prompt": "seagull in flight"},
+        {"name": "sea-wave", "prompt": "single curling sea wave"},
+        {"name": "basque-hill", "prompt": "small green hill with a white farmhouse (caserío)"},
+        {"name": "seoul-tower", "prompt": "N Seoul Tower on a small green hill"},
+        {"name": "hanok", "prompt": "small hanok house with a curved tiled roof"},
+        {"name": "takeaway-cup", "prompt": "takeaway coffee cup with lid, blank"},
+        {"name": "chalkboard", "prompt": "A-frame café chalkboard sign, blank dark board"},
+        {"name": "awning", "prompt": "striped shop awning piece"},
+        {"name": "display-fridge", "prompt": "EMPTY glass cake display fridge"},
+        {"name": "laptop", "prompt": "open laptop, blank light-grey screen"}
+      ]
+    },
+    {
+      "id": "stickers-b", "file": "stickers-b.png", "title": "Pegatinas · bocadillos, marcos y cielo",
+      "kind": "sticker", "grid": [6, 4],
+      "priority": 24, "wave": 3, "chat": "atrezo",
+      "attach": ["assets/characters/lineup-actual.png", "assets/sprites/stickers-a.png"],
+      "intro": "STICKER sheet 2: empty bubbles, frames, tapes and sky icons in the same marker style as the attached sticker sheet. Everything EMPTY: no text inside.",
+      "cells": [
+        {"name": "bubble-round", "prompt": "round speech bubble, empty"},
+        {"name": "bubble-shout", "prompt": "spiky shout bubble, empty"},
+        {"name": "bubble-thought", "prompt": "cloud thought bubble with little circles, empty"},
+        {"name": "bubble-rect", "prompt": "rounded rectangle speech bubble, empty"},
+        {"name": "banner", "prompt": "ribbon banner with folded ends, empty"},
+        {"name": "label-yellow", "prompt": "butter-yellow rectangular label sticker, slightly tilted, empty"},
+        {"name": "label-pink", "prompt": "soft pink label sticker, tilted the other way, empty"},
+        {"name": "label-mint", "prompt": "mint label sticker, empty"},
+        {"name": "label-lilac", "prompt": "lilac label sticker, empty"},
+        {"name": "washi-yellow", "prompt": "strip of yellow washi tape"},
+        {"name": "washi-pink", "prompt": "strip of pink washi tape"},
+        {"name": "washi-mint", "prompt": "strip of mint washi tape"},
+        {"name": "note", "prompt": "torn paper note, empty"},
+        {"name": "polaroid", "prompt": "instant-photo frame, white border, photo area plain light grey and empty"},
+        {"name": "frame-scallop", "prompt": "scalloped round frame, plain light-grey centre, empty"},
+        {"name": "stamp", "prompt": "round postage-stamp style badge, empty"},
+        {"name": "sun", "prompt": "smiling sun"},
+        {"name": "moon", "prompt": "crescent moon"},
+        {"name": "cloud", "prompt": "fluffy cloud"},
+        {"name": "star", "prompt": "yellow star"},
+        {"name": "snowflake", "prompt": "snowflake"},
+        {"name": "bookmark", "prompt": "yellow bookmark ribbon"},
+        {"name": "hand-point", "prompt": "cartoon pointing hand icon, pointing to the viewer's right", "facing": "right"},
+        {"name": "badge-circle", "prompt": "blank round badge, butter yellow with dark outline"}
+      ]
+    },
+    {
+      "id": "bg-d", "file": "bg-d.png", "title": "Fondos 4 · Navidad, avión y lanzamiento",
+      "kind": "background", "grid": [3, 1],
+      "priority": 25, "wave": 3, "chat": "fondos",
+      "attach": ["assets/characters/lineup-actual.png", "assets/sprites/bg-a.png"],
+      "intro": "BACKGROUND sheet, same format and style as the attached background sheet.",
+      "cells": [
+        {"name": "xmas-room", "prompt": "cosy room at Christmas: decorated tree, fairy lights, window with falling snow"},
+        {"name": "plane-window", "prompt": "view through an airplane window: clouds and blue sky, the window frame filling the panel"},
+        {"name": "launch-stage", "prompt": "small stage with red curtains, two spotlights and a BLANK banner, confetti doodles"}
+      ]
+    },
+    {
+      "id": "extras", "file": "extras.png", "title": "Secundarios (clientes, cafés, amona)",
+      "kind": "extra", "grid": [4, 2],
+      "priority": 26, "wave": 3, "chat": "equipo",
+      "attach": ["assets/characters/lineup-actual.png", "assets/sprites/team-b.png"],
+      "intro": "SUPPORTING CHARACTERS sheet: generic people (not the team), same chibi style and scale, each standing idle and smiling, front view. They must NOT wear the team's black T-shirt and grey apron.",
+      "cells": [
+        {"name": "cafe-owner", "prompt": "Korean café owner: woman, short bob hair, mustard apron (same as in team sheet 2)"},
+        {"name": "barista", "prompt": "young barista with a cap and a green apron"},
+        {"name": "customer-a", "prompt": "young woman with long hair, beige coat and a tote bag"},
+        {"name": "customer-b", "prompt": "young man in a hoodie with round glasses"},
+        {"name": "office", "prompt": "office worker in a shirt with a lanyard"},
+        {"name": "kid", "prompt": "small child in a puffy winter jacket"},
+        {"name": "amona", "prompt": "Basque grandmother: grey hair bun, dark cardigan, warm smile"},
+        {"name": "courier", "prompt": "delivery courier with a cap holding a parcel"}
+      ]
+    }
+  ]
+}

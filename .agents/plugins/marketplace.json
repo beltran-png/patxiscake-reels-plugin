@@ -1,0 +1,12 @@
+{
+  "name": "patxiscake",
+  "interface": { "displayName": "Patxiscake" },
+  "plugins": [
+    {
+      "name": "patxiscake-reels",
+      "source": { "source": "local", "path": "./plugins/patxiscake-reels" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

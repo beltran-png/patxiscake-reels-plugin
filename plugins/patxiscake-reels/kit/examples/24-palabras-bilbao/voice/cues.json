@@ -1,0 +1,358 @@
+{
+  "_nota": "Reel 24 · 빌바오 단어 5개. Botxo/Bocho = apodo de Bilbao (la ciudad está en un valle rodeado de montes). Pronunciación en hangul pendiente de Hyunseo.",
+  "speakers": {
+    "narr": {
+      "name": "Narradora · Aria",
+      "voice_id": "O2KReOFLpoR65nz6C9Se",
+      "speed": 1.1,
+      "stability": 0.38,
+      "style": 0.6
+    }
+  },
+  "single_take": true,
+  "max_gap": 0.24,
+  "atempo": 1.12,
+  "gap": 0.2,
+  "tail": 1.2,
+  "sfx_volume": {
+    "pop": 0.45,
+    "boing": 0.5,
+    "whoosh-short": 0.45,
+    "whoosh": 0.45,
+    "sparkle": 0.45,
+    "ding": 0.55,
+    "stamp": 0.6,
+    "drum": 0.55,
+    "riser": 0.6,
+    "trombone": 0.45,
+    "bell": 0.6,
+    "scratch": 0.5,
+    "scribble-1": 0.5,
+    "blip": 0.5,
+    "buzz": 0.5,
+    "tick": 0.5,
+    "plane": 0.5,
+    "plane2": 0.5,
+    "ring": 0.5,
+    "scratch2": 0.5
+  },
+  "cues": [
+    {
+      "id": "c01",
+      "scene": "hook",
+      "who": "narr",
+      "text": "빌바오 사람처럼 *인사*하고 싶다면?",
+      "say": "빌바오 사람처럼, 인사하고 싶다면?",
+      "sfx": [
+        [
+          "pop",
+          0
+        ],
+        [
+          "riser",
+          0.3
+        ]
+      ],
+      "start": 0,
+      "speech_end": 2.083,
+      "end": 2.166
+    },
+    {
+      "id": "c02",
+      "scene": "hook",
+      "who": "narr",
+      "text": "딱 *다섯 단어*만 외워요!",
+      "say": "딱 다섯 단어만, 외워요!",
+      "sfx": [
+        [
+          "pop",
+          0.3
+        ],
+        [
+          "pop",
+          0.5
+        ],
+        [
+          "pop",
+          0.7
+        ],
+        [
+          "pop",
+          0.9
+        ],
+        [
+          "pop",
+          1.1
+        ]
+      ],
+      "start": 2.166,
+      "speech_end": 3.733,
+      "end": 3.947
+    },
+    {
+      "id": "c03",
+      "scene": "w1",
+      "who": "narr",
+      "text": "*아우파!* 안녕! 그리고 *파이팅!*",
+      "say": "아우파! 안녕! 그리고 파이팅!",
+      "sfx": [
+        [
+          "ding",
+          0
+        ],
+        [
+          "stamp",
+          1.4
+        ]
+      ],
+      "start": 3.947,
+      "speech_end": 5.918,
+      "end": 6.133
+    },
+    {
+      "id": "c04",
+      "scene": "w1",
+      "who": "narr",
+      "text": "만날 때도, 응원할 때도 *아우파*!",
+      "say": "만날 때도, 응원할 때도, 아우파!",
+      "sfx": [
+        [
+          "pop",
+          0.3
+        ],
+        [
+          "sparkle",
+          1.6
+        ]
+      ],
+      "start": 6.133,
+      "speech_end": 8.376,
+      "end": 8.479
+    },
+    {
+      "id": "c05",
+      "scene": "w2",
+      "who": "narr",
+      "text": "*보초*, 빌바오의 *별명*이에요",
+      "say": "보초! 빌바오의 별명이에요.",
+      "sfx": [
+        [
+          "ding",
+          0
+        ],
+        [
+          "pop",
+          0.8
+        ]
+      ],
+      "start": 8.479,
+      "speech_end": 10.531,
+      "end": 10.745
+    },
+    {
+      "id": "c06",
+      "scene": "w2",
+      "who": "narr",
+      "text": "산에 둘러싸인 *움푹한 곳*이라서요",
+      "say": "산에 둘러싸인, 움푹한 곳이라서요.",
+      "sfx": [
+        [
+          "whoosh",
+          0.3
+        ],
+        [
+          "pop",
+          1.4
+        ]
+      ],
+      "start": 10.745,
+      "speech_end": 12.88,
+      "end": 13.094
+    },
+    {
+      "id": "c07",
+      "scene": "w3",
+      "who": "narr",
+      "text": "*핀초*, 빵 위에 올린 *한입 요리*",
+      "say": "핀초! 빵 위에 올린, 한입 요리.",
+      "sfx": [
+        [
+          "ding",
+          0
+        ],
+        [
+          "pop",
+          0.9
+        ],
+        [
+          "pop",
+          1.1
+        ]
+      ],
+      "start": 13.094,
+      "speech_end": 15.256,
+      "end": 15.471
+    },
+    {
+      "id": "c08",
+      "scene": "w3",
+      "who": "narr",
+      "text": "바에서 *하나씩* 골라 먹어요",
+      "say": "바에서, 하나씩 골라 먹어요.",
+      "sfx": [
+        [
+          "pop",
+          0.3
+        ],
+        [
+          "pop",
+          0.6
+        ],
+        [
+          "pop",
+          0.9
+        ]
+      ],
+      "start": 15.471,
+      "speech_end": 17.279,
+      "end": 17.475
+    },
+    {
+      "id": "c09",
+      "scene": "w4",
+      "who": "narr",
+      "text": "*차펠라*, 바스크 *베레모*예요",
+      "say": "차펠라! 바스크 베레모예요.",
+      "sfx": [
+        [
+          "ding",
+          0
+        ],
+        [
+          "whoosh-short",
+          0.7
+        ]
+      ],
+      "start": 17.475,
+      "speech_end": 19.47,
+      "end": 19.684
+    },
+    {
+      "id": "c10",
+      "scene": "w4",
+      "who": "narr",
+      "text": "우리 마스코트도 *쓰고 있죠*?",
+      "say": "우리 마스코트도, 쓰고 있죠?",
+      "sfx": [
+        [
+          "boing",
+          0.6
+        ],
+        [
+          "sparkle",
+          0.9
+        ]
+      ],
+      "start": 19.684,
+      "speech_end": 21.46,
+      "end": 21.674
+    },
+    {
+      "id": "c11",
+      "scene": "w5",
+      "who": "narr",
+      "text": "헤어질 땐, *아구르!*",
+      "say": "헤어질 땐, 아구르!",
+      "sfx": [
+        [
+          "ding",
+          0.6
+        ],
+        [
+          "pop",
+          0.8
+        ]
+      ],
+      "start": 21.674,
+      "speech_end": 23.107,
+      "end": 23.241
+    },
+    {
+      "id": "c12",
+      "scene": "ask",
+      "who": "narr",
+      "text": "댓글에 *아우파!* 남겨 주세요",
+      "say": "댓글에, 아우파! 남겨 주세요!",
+      "sfx": [
+        [
+          "pop",
+          0.3
+        ],
+        [
+          "ding",
+          1.2
+        ]
+      ],
+      "start": 23.241,
+      "speech_end": 25.434,
+      "end": 25.648
+    },
+    {
+      "id": "c13",
+      "scene": "end",
+      "who": "narr",
+      "text": "바스크에서 온 맛, *빠치즈케이크*!",
+      "say": "바스크에서 온 맛, 빠치즈케이크!",
+      "sfx": [
+        [
+          "sparkle",
+          0.3
+        ]
+      ],
+      "start": 25.648,
+      "speech_end": 27.66,
+      "end": 27.874
+    },
+    {
+      "id": "c14",
+      "scene": "cta",
+      "who": "narr",
+      "text": "*12월 16일* 판매 오픈!",
+      "say": "십이월 십육일, 판매 오픈!",
+      "sfx": [
+        [
+          "stamp",
+          0
+        ],
+        [
+          "sparkle",
+          0.25
+        ]
+      ],
+      "start": 27.874,
+      "speech_end": 29.839,
+      "end": 30.053
+    },
+    {
+      "id": "c15",
+      "scene": "cta",
+      "who": "narr",
+      "text": "*팔로우*하고 *프로필 링크*에서 만나요!",
+      "say": "팔로우하고, 프로필 링크에서 만나요!",
+      "sfx": [
+        [
+          "pop",
+          0.05
+        ],
+        [
+          "pop",
+          0.4
+        ]
+      ],
+      "start": 30.053,
+      "speech_end": 32.426,
+      "end": 33.626
+    }
+  ],
+  "duration": 33.626
+}

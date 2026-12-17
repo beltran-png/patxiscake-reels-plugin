@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Bloquea el commit si hay claves o .env en el plugin.
+exec bash "$(git rev-parse --show-toplevel)/scripts/check-secrets.sh"

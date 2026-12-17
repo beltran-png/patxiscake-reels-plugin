@@ -1,0 +1,87 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+    @font-face { font-family: "Gaegu"; src: url("assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 90px; top: 250px; width: 870px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+    .chip { display: inline-block; font-family: "Gaegu", sans-serif; font-weight: 700; font-size: 50px; line-height: 1; padding: 6px 24px 12px; border: 5px solid #241a14; border-radius: 22px 30px 18px 32px / 28px 18px 32px 22px; color: #241a14; transform: rotate(-3deg); }
+    .cap-in { display: inline-block; font-family: "Pretendard", sans-serif; font-weight: 900; font-size: 88px; line-height: 1.16; letter-spacing: -0.02em; color: #ffffff; -webkit-text-stroke: 17px #241a14; paint-order: stroke fill; word-break: keep-all; filter: drop-shadow(0 8px 0 rgba(36,26,20,0.22)); }
+    .who { display: inline-block; font-family: "Gaegu", sans-serif; font-weight: 700; font-size: 60px; line-height: 1; padding: 6px 30px 12px; border: 5px solid #241a14; border-radius: 30px; color: #241a14; box-shadow: 4px 5px 0 rgba(36,26,20,0.25); }
+    .who-marc { background: #bfe0f7; } .who-cake { background: #ffc4cf; }
+    .cap-in.cake { color: #fff0f3; }
+    .cap-in em { font-style: normal; color: #f08a24; }
+    .cap-in.narr { color: #fff6d8; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="c01" class="cap clip" data-start="0" data-duration="2.724" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c01-in" class="cap-in marc"><em>스페인&nbsp;사람</em>이 서울 바스크 치즈케이크를 먹어 봤어요!</span>
+    </div>
+    <div id="c02" class="cap clip" data-start="2.724" data-duration="1.032" data-track-index="2">
+      <span class="who who-cake">빠치</span><span id="c02-in" class="cap-in cake">결과는요?!</span>
+    </div>
+    <div id="c03h" class="cap clip" data-start="3.756" data-duration="0.5" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c03h-in" class="cap-in marc"><em>¡Hola!</em></span>
+    </div>
+    <div id="c03" class="cap clip" data-start="4.256" data-duration="1.389" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c03-in" class="cap-in marc">스페인에서 온 <em>마크</em>예요!</span>
+    </div>
+    <div id="c04" class="cap clip" data-start="5.645" data-duration="1.264" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c04-in" class="cap-in marc">서울 치즈케이크, <em>맛있어요!</em></span>
+    </div>
+    <div id="c05" class="cap clip" data-start="6.909" data-duration="1.755" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c05-in" class="cap-in marc">그런데… <em>조금</em> 달라요</span>
+    </div>
+    <div id="c06" class="cap clip" data-start="8.664" data-duration="1.062" data-track-index="2">
+      <span class="who who-cake">빠치</span><span id="c06-in" class="cap-in cake">뭐가 달라요?</span>
+    </div>
+    <div id="c07" class="cap clip" data-start="9.726" data-duration="1.089" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c07-in" class="cap-in marc">첫째는 <em>크기!</em></span>
+    </div>
+    <div id="c08" class="cap clip" data-start="10.815" data-duration="2.228" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c08-in" class="cap-in marc">서울은 <em>작고&nbsp;예쁜&nbsp;조각</em>이 많아요</span>
+    </div>
+    <div id="c09" class="cap clip" data-start="13.043" data-duration="2.223" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c09-in" class="cap-in marc">스페인은 <em>큰&nbsp;한&nbsp;판</em>을 다 같이 나눠 먹어요</span>
+    </div>
+    <div id="c10" class="cap clip" data-start="15.266" data-duration="2.325" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c10-in" class="cap-in marc">둘째는 <em>토핑!</em> 서울은 정말 다양해요</span>
+    </div>
+    <div id="c11" class="cap clip" data-start="17.591" data-duration="1.257" data-track-index="2">
+      <span class="who who-cake">빠치</span><span id="c11-in" class="cap-in cake">저는 토핑 <em>없어요!</em></span>
+    </div>
+    <div id="c12" class="cap clip" data-start="18.848" data-duration="3.019" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c12-in" class="cap-in marc">원조는 아무것도 안 올려요. <em>오직&nbsp;치즈&nbsp;맛!</em></span>
+    </div>
+    <div id="c13" class="cap clip" data-start="21.867" data-duration="1.456" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c13-in" class="cap-in marc">셋째는 <em>먹는&nbsp;순간!</em></span>
+    </div>
+    <div id="c14" class="cap clip" data-start="23.323" data-duration="1.983" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c14-in" class="cap-in marc">서울은 예쁜 <em>카페</em>에서, 커피랑 같이</span>
+    </div>
+    <div id="c15" class="cap clip" data-start="25.306" data-duration="2.33" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c15-in" class="cap-in marc">스페인은 밥 먹고 나서, <em>디저트로&nbsp;다&nbsp;같이!</em></span>
+    </div>
+    <div id="c16" class="cap clip" data-start="27.636" data-duration="1.023" data-track-index="2">
+      <span class="who who-cake">빠치</span><span id="c16-in" class="cap-in cake">그럼 <em>우리</em>는요?</span>
+    </div>
+    <div id="c17" class="cap clip" data-start="28.659" data-duration="2.892" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c17-in" class="cap-in marc">빠치즈케이크는 <em>스페인에서&nbsp;먹던&nbsp;그대로</em> 만들어요!</span>
+    </div>
+    <div id="c18" class="cap clip" data-start="31.551" data-duration="1.755" data-track-index="2">
+      <span class="who who-cake">빠치</span><span id="c18-in" class="cap-in cake"><em>12월&nbsp;16일</em> 판매 오픈!</span>
+    </div>
+    <div id="c19" class="cap clip" data-start="33.306" data-duration="2.463" data-track-index="2">
+      <span class="who who-marc">마크</span><span id="c19-in" class="cap-in marc"><em>팔로우</em>하고 <em>프로필&nbsp;링크</em>에서 만나요!</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll("#root .cap").forEach((el) => {
+      const t = parseFloat(el.dataset.start);
+      tl.fromTo(el.querySelector(".cap-in"), { scale: t === 0 ? 1 : 0.8, y: t === 0 ? 0 : 20 }, { scale: 1, y: 0, duration: 0.2, ease: "back.out(2.6)" }, t);
+      const chip = el.querySelector(".chip");
+      if (chip) tl.fromTo(chip, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(3)" }, t);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

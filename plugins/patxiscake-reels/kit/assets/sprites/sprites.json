@@ -1,0 +1,84 @@
+{
+  "_doc": "Generado por tools/cut_sheets.py desde assets/sprites/sheets.json. rel_height: alto del sprite en unidades de personaje (1.0 = Yuki/Rafa de pie). En escena: height = rel_height × U px, con U igual para todos los personajes del plano.",
+  "characters": {
+    "yuki": 1.0,
+    "patxi": 0.92,
+    "marc": 0.92,
+    "rafa": 1.0,
+    "mascot": 0.62
+  },
+  "sprites": [
+    {
+      "file": "assets/sprites/cut/mascot-idle.png",
+      "type": "character",
+      "character": "mascot",
+      "pose": "idle",
+      "width": 262,
+      "height": 274,
+      "sheet": "mascot-v2",
+      "char_height": 0.62,
+      "rel_height": 0.62,
+      "anchor_px": 274
+    },
+    {
+      "file": "assets/sprites/cut/mascot-wave.png",
+      "type": "character",
+      "character": "mascot",
+      "pose": "wave",
+      "width": 274,
+      "height": 275,
+      "sheet": "mascot-v2",
+      "char_height": 0.62,
+      "rel_height": 0.622,
+      "anchor_px": 274
+    },
+    {
+      "file": "assets/sprites/cut/mascot-happy.png",
+      "type": "character",
+      "character": "mascot",
+      "pose": "happy",
+      "width": 259,
+      "height": 292,
+      "sheet": "mascot-v2",
+      "char_height": 0.62,
+      "rel_height": 0.661,
+      "anchor_px": 274
+    },
+    {
+      "file": "assets/sprites/cut/mascot-jump.png",
+      "type": "character",
+      "character": "mascot",
+      "pose": "jump",
+      "width": 275,
+      "height": 301,
+      "sheet": "mascot-v2",
+      "char_height": 0.62,
+      "rel_height": 0.681,
+      "anchor_px": 274
+    },
+    {
+      "file": "assets/sprites/cut/mascot-surprised.png",
+      "type": "character",
+      "character": "mascot",
+      "pose": "surprised",
+      "width": 249,
+      "height": 289,
+      "sheet": "mascot-v2",
+      "char_height": 0.62,
+      "rel_height": 0.654,
+      "anchor_px": 274
+    },
+    {
+      "file": "assets/sprites/cut/mascot-heart-eyes.png",
+      "type": "character",
+      "character": "mascot",
+      "pose": "heart-eyes",
+      "width": 297,
+      "height": 318,
+      "sheet": "mascot-v2",
+      "char_height": 0.62,
+      "rel_height": 0.72,
+      "anchor_px": 274
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+    @font-face { font-family: "Gaegu"; src: url("assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Gaegu", "Pretendard", sans-serif; color: #3a2418; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .bg { position: absolute; left: -700px; top: -700px; width: 2480px; height: 3320px; }
+    .mk { filter: url(#wob-tally); }
+    .ch { position: absolute; width: 0; height: 0; }
+    .ch .pose { position: absolute; bottom: 0; left: 0; translate: -50% 0; width: auto; opacity: 0; transform-origin: 50% 100%; }
+    .ch .pose.on { opacity: 1; }
+    .sp { position: absolute; display: block; }
+    .stk, .badge {
+      position: absolute; border: 5px solid #3a2418; font-family: "Gaegu", sans-serif; font-weight: 700; color: #3a2418;
+      box-shadow: 6px 7px 0 rgba(58, 36, 24, 0.2);
+      background-image: repeating-linear-gradient(-32deg, rgba(255,255,255,0.3) 0 4px, rgba(255,255,255,0) 4px 11px);
+      -webkit-text-stroke: 1.4px #3a2418;
+    }
+    .stk { padding: 4px 30px 10px; border-radius: 22px 32px 18px 34px / 30px 18px 34px 22px; font-size: 64px; line-height: 1.05; white-space: nowrap; }
+    .badge { display: flex; align-items: center; justify-content: center; border-radius: 30px 38px 26px 40px / 38px 26px 40px 30px; font-size: 84px; line-height: 1; }
+    .y { background-color: #ffe27a; } .p { background-color: #ffc4cf; } .m { background-color: #bfeccf; }
+    .l { background-color: #d9c8f5; } .b { background-color: #bfe0f7; } .w { background-color: #ffffff; }
+    .mark { position: absolute; font-family: "Gaegu", sans-serif; font-weight: 700; color: #e8432c; -webkit-text-stroke: 2px #3a2418; line-height: 1; }
+    .stamp { position: absolute; border: 9px solid #e8432c; color: #e8432c; font-family: "Gaegu", sans-serif; font-weight: 700; padding: 0 30px 8px; border-radius: 18px; line-height: 1.05; white-space: nowrap; background: rgba(255,250,241,0.92); }
+    .cf { position: absolute; width: 22px; height: 30px; border: 3px solid #3a2418; opacity: 0; }
+    .sweat { position: absolute; width: 50px; height: 76px; }
+
+
+    #ta-bg { background: #eef6ea; }
+    #ta-card { position: absolute; left: 110px; top: 580px; width: 860px; height: 470px; background: #fff; border: 9px solid #3a2418; border-radius: 50px; box-shadow: 12px 14px 0 rgba(58,36,24,0.18); }
+    .ta-row { position: absolute; left: 40px; width: 780px; height: 180px; display: flex; align-items: center; gap: 26px; font-family: "Pretendard"; font-weight: 900; color: #3a2418; }
+    .ta-row img { width: 130px; }
+    .ta-row .lab { font-size: 46px; font-weight: 800; color: #7a6a5c; width: 140px; }
+    .ta-row .num { font-size: 92px; letter-spacing: -0.03em; width: 240px; }
+    .ta-km { position: absolute; right: 10px; top: 46px; font-family: "Gaegu"; font-weight: 700; font-size: 72px; -webkit-text-stroke: 2px #3a2418; }
+    #ta-meter { position: absolute; left: 110px; top: 1090px; font-size: 64px; }
+    #ta-big { position: absolute; left: 200px; top: 760px; font-size: 150px; }
+
+  </style>
+  <div id="root" data-composition-id="tally" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="wob-tally" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence id="wob-tally-t" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" /><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+    <div class="cam" id="tally-cam">
+      <div class="bg" id="ta-bg"></div>
+      <div id="ta-card">
+        <div class="ta-row" id="ta-r1" style="top: 40px; opacity: 0"><img src="assets/sprites/prop-comment.png" alt="" /><span class="lab">댓글</span><span class="num" id="ta-n1">0</span><span class="ta-km" id="ta-k1" style="color: #2fa35a; opacity: 0">+62km</span></div>
+        <div class="ta-row" id="ta-r2" style="top: 250px; opacity: 0"><img src="assets/sprites/prop-follow.png" alt="" /><span class="lab">팔로워</span><span class="num" id="ta-n2">997</span><span class="ta-km" id="ta-k2" style="color: #e8432c; opacity: 0">−55km</span></div>
+      </div>
+      <div class="stk y mk" id="ta-meter" style="opacity: 0">빠치 위치: <span id="ta-m">0</span>km</div>
+      <div class="stamp" id="ta-big" style="opacity: 0">딱 +7km</div>
+      <div class="ch" id="ta-px" style="left: 330px; top: 1560px"><img class="pose on" id="ta-px-nr" src="assets/sprites/patxi-nervous-r.png" style="height: 390px" alt="" /><img class="pose" id="ta-px-forced" src="assets/sprites/patxi-forced.png" style="height: 390px" alt="" /><img class="pose" id="ta-px-shock" src="assets/sprites/patxi-shock.png" style="height: 390px" alt="" /><img class="pose" id="ta-px-panic" src="assets/sprites/patxi-panic.png" style="height: 390px" alt="" /><img class="pose" id="ta-px-sad" src="assets/sprites/patxi-sad.png" style="height: 390px" alt="" /></div>
+      <div class="ch" id="ta-ck" style="left: 780px; top: 1550px"><img class="pose on" id="ta-ck-talk" src="assets/sprites/cake-talk.png" style="height: 220px" alt="" /><img class="pose" id="ta-ck-cheer" src="assets/sprites/cake-cheer.png" style="height: 220px" alt="" /><img class="pose" id="ta-ck-worried" src="assets/sprites/cake-worried.png" style="height: 220px" alt="" /><img class="pose" id="ta-ck-scold" src="assets/sprites/cake-scold.png" style="height: 220px" alt="" /><img class="pose" id="ta-ck-cry" src="assets/sprites/cake-cry.png" style="height: 220px" alt="" /></div>
+      <div class="sweat mk" id="ta-sw" style="left: 420px; top: 1220px; opacity: 0"><svg viewBox="0 0 60 90" style="width: 100%; height: 100%"><path d="M30 6 Q 54 50 50 64 A 20 20 0 0 1 10 64 Q 6 50 30 6 Z" fill="#bfe0f7" stroke="#3a2418" stroke-width="6"/></svg></div>
+      <div class="cf ta-cf" data-dx="-104" data-dy="-189" data-r="-251" style="left: 760px; top: 660px; background: #ffe27a; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="-290" data-dy="-105" data-r="74" style="left: 760px; top: 660px; background: #ffc4cf; border-radius: 50%"></div>
+      <div class="cf ta-cf" data-dx="93" data-dy="-387" data-r="-81" style="left: 760px; top: 660px; background: #bfeccf; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="-275" data-dy="-69" data-r="-229" style="left: 760px; top: 660px; background: #d9c8f5; border-radius: 50%"></div>
+      <div class="cf ta-cf" data-dx="-210" data-dy="-230" data-r="-240" style="left: 760px; top: 660px; background: #bfe0f7; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="168" data-dy="-124" data-r="-72" style="left: 760px; top: 660px; background: #ff8a7a; border-radius: 50%"></div>
+      <div class="cf ta-cf" data-dx="116" data-dy="-297" data-r="-237" style="left: 760px; top: 660px; background: #ffe27a; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="60" data-dy="-268" data-r="-74" style="left: 760px; top: 660px; background: #ffc4cf; border-radius: 50%"></div>
+      <div class="cf ta-cf" data-dx="-371" data-dy="-104" data-r="-4" style="left: 760px; top: 660px; background: #bfeccf; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="-70" data-dy="-301" data-r="284" style="left: 760px; top: 660px; background: #d9c8f5; border-radius: 50%"></div>
+      <div class="cf ta-cf" data-dx="-195" data-dy="-321" data-r="-115" style="left: 760px; top: 660px; background: #bfe0f7; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="-287" data-dy="-134" data-r="-108" style="left: 760px; top: 660px; background: #ff8a7a; border-radius: 50%"></div>
+      <div class="cf ta-cf" data-dx="-110" data-dy="-291" data-r="-236" style="left: 760px; top: 660px; background: #ffe27a; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="60" data-dy="-322" data-r="208" style="left: 760px; top: 660px; background: #ffc4cf; border-radius: 50%"></div>
+      <div class="cf ta-cf" data-dx="139" data-dy="-245" data-r="21" style="left: 760px; top: 660px; background: #bfeccf; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="-39" data-dy="-399" data-r="70" style="left: 760px; top: 660px; background: #d9c8f5; border-radius: 50%"></div>
+      <div class="cf ta-cf" data-dx="-200" data-dy="-311" data-r="-51" style="left: 760px; top: 660px; background: #bfe0f7; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="-234" data-dy="-92" data-r="206" style="left: 760px; top: 660px; background: #ff8a7a; border-radius: 50%"></div>
+      <div class="cf ta-cf" data-dx="312" data-dy="-169" data-r="-6" style="left: 760px; top: 660px; background: #ffe27a; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="60" data-dy="-188" data-r="224" style="left: 760px; top: 660px; background: #ffc4cf; border-radius: 50%"></div>
+      <div class="cf ta-cf" data-dx="-83" data-dy="-351" data-r="-145" style="left: 760px; top: 660px; background: #bfeccf; border-radius: 4px"></div>
+      <div class="cf ta-cf" data-dx="265" data-dy="-91" data-r="-221" style="left: 760px; top: 660px; background: #d9c8f5; border-radius: 50%"></div>
+    </div>
+  </div>
+  <script>
+    /*CUES:START (generado por tools/make-dialogue.mjs) */
+    const T = {"c02":0.12,"c03":2.981,"c04":4.437,"c05":6.787,"c06":7.593,"c07":8.921};
+    const E = {"c02":2.821,"c03":4.277,"c04":6.627,"c05":7.433,"c06":8.761,"c07":11.192};
+    const D = 11.232;
+    /*CUES:END*/
+    const tl = gsap.timeline({ paused: true });
+    const pop = (s, t, r = 0, d = 0.3) =>
+      tl.fromTo(s, { scale: 0, rotation: r - 14, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: d, ease: "back.out(2.4)" }, t);
+    const out = (s, t, d = 0.16) => tl.to(s, { scale: 0, opacity: 0, duration: d, ease: "back.in(2)" }, t);
+    const loop = (s, t0, t1, from, to, per) => {
+      if (t1 - t0 < 0.2) return;
+      const n = Math.max(1, Math.round((t1 - t0) / per));
+      tl.fromTo(s, from, { ...to, duration: (t1 - t0) / n, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, t0);
+    };
+    const sway = (s, t0, t1, amp = 3, per = 0.45) => loop(s, t0, t1, { rotation: -amp }, { rotation: amp }, per);
+    const talk = (s, t0, t1, per = 0.15) => loop(s, t0, t1, { scaleY: 1, scaleX: 1 }, { scaleY: 0.955, scaleX: 1.03 }, per);
+    const bob = (s, t0, t1, h = 10, per = 0.5) => loop(s, t0, t1, { y: 0 }, { y: -h }, per);
+    const hop = (s, t, h = 50) => tl.fromTo(s, { y: 0 }, { y: -h, duration: 0.13, ease: "power2.out", yoyo: true, repeat: 1 }, t);
+    const shake = (s, t, a = 16, d = 0.36) => {
+      const k = 8;
+      for (let i = 0; i < k; i++) tl.to(s, { x: (i % 2 ? -a : a) * (1 - i / k), duration: d / k, ease: "none" }, t + (i * d) / k);
+      tl.to(s, { x: 0, duration: 0.04 }, t + d);
+    };
+    // cambio de pose seco con rebote: pose(id-del-personaje, "nombre", t)
+    const pose = (ch, name, t) => {
+      tl.set(`#${ch} .pose`, { opacity: 0 }, t).set(`#${ch}-${name}`, { opacity: 1 }, t);
+      tl.fromTo(`#${ch}`, { scaleY: 0.92, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)" }, t);
+    };
+    const cam = (t, s, px, py, d = 0.35, ease = "power3.out") =>
+      tl.to("#tally-cam", { scale: s, x: 540 - px * s, y: 960 - py * s, duration: d, ease }, t);
+    const camSet = (t, s, px, py) => tl.set("#tally-cam", { scale: s, x: 540 - px * s, y: 960 - py * s }, t);
+    const stampIn = (s, t, r = -6) => tl.fromTo(s, { scale: 2.6, rotation: r - 18, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: 0.18, ease: "power4.in" }, t);
+    const boil = () => { for (let i = 0, t = 0; t < D; i++, t = i / 8) tl.set("#wob-tally-t", { attr: { seed: 1 + (i % 6) } }, t); };
+    const burst = (sel, t) => document.querySelectorAll(sel).forEach((el, i) => {
+      const dx = +el.dataset.dx, dy = +el.dataset.dy, r = +el.dataset.r;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 }, { x: dx, y: dy, rotation: r, scale: 1, duration: 0.45, ease: "power3.out" }, t + i * 0.008);
+      tl.to(el, { y: dy + 300, rotation: r + 180, opacity: 0, duration: 0.9, ease: "power1.in" }, t + 0.45 + i * 0.008);
+    });
+    tl.set("#tally-cam", { transformOrigin: "0 0" }, 0);
+    boil();
+    tl.set("#tally-cam", { transformOrigin: "0 0" }, 0);
+    const count = (sel, a, b, t, d) => { const o = { v: a }; tl.to(o, { v: b, duration: d, ease: "power1.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v).toLocaleString("en-US"); } }, t); };
+    tl.fromTo("#ta-card", { y: -900, rotation: -6 }, { y: 0, rotation: 0, duration: 0.4, ease: "back.out(1.5)" }, 0);
+    tl.fromTo("#ta-px, #ta-ck", { y: 500 }, { y: 0, duration: 0.3, ease: "back.out(1.6)", stagger: 0.08 }, 0.05);
+    // c02: 댓글 31 → +62km
+    pop("#ta-r1", T.c02, 0, 0.28);
+    count("#ta-n1", 0, 31, T.c02 + 0.15, 0.7);
+    pop("#ta-k1", T.c02 + 0.9, -4, 0.26);
+    burst(".ta-cf", T.c02 + 0.95);
+    pose("ta-ck", "cheer", T.c02); hop("#ta-ck", T.c02 + 0.2, 50); hop("#ta-ck", T.c02 + 0.7, 50);
+    pop("#ta-meter", T.c02 + 1.8, -2, 0.26);
+    count("#ta-m", 0, 62, T.c02 + 1.9, 0.6);
+    // c03: Patxi celebra
+    pose("ta-px", "forced", T.c03);
+    hop("#ta-px", T.c03 + 0.1, 70); hop("#ta-px", T.c03 + 0.5, 50);
+    talk("#ta-px-forced", T.c03, E.c03, 0.18);
+    // c04: seguidores 997 → 1052
+    pose("ta-ck", "worried", T.c04);
+    talk("#ta-ck-worried", T.c04, E.c04, 0.15);
+    pop("#ta-r2", T.c04 + 0.2, 0, 0.28);
+    count("#ta-n2", 997, 1052, T.c04 + 0.8, 1.3);
+    // c05
+    pose("ta-px", "shock", T.c05);
+    cam(T.c05, 1.25, 400, 1300, 0.25);
+    // c06: −55km
+    cam(T.c06, 1, 540, 960, 0.2);
+    pose("ta-ck", "scold", T.c06);
+    pop("#ta-k2", T.c06 + 0.3, 4, 0.22);
+    shake("#ta-card", T.c06 + 0.3, 12, 0.3);
+    count("#ta-m", 62, 7, T.c06 + 0.6, 0.6);
+    shake("#ta-meter", T.c06 + 0.9, 10, 0.3);
+    pose("ta-px", "panic", T.c06 + 0.4);
+    // c07: resultado: +7km y trompeta triste
+    tl.to("#ta-card", { opacity: 0, y: -60, duration: 0.2 }, T.c07);
+    stampIn("#ta-big", T.c07 + 1.1, -6);
+    pose("ta-px", "sad", T.c07 + 1.2);
+    pose("ta-ck", "cry", T.c07 + 1.2);
+    tl.to("#ta-px-sad", { y: 30, scaleY: 0.94, duration: 0.9, ease: "sine.inOut" }, T.c07 + 1.3);
+    pop("#ta-sw", T.c07 + 1.4, 0, 0.2);
+    tl.to("#ta-sw", { y: 40, duration: 0.8, ease: "power1.in" }, T.c07 + 1.6);
+
+    window.__timelines["tally"] = tl;
+  </script>
+</template>

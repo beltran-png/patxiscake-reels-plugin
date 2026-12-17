@@ -1,0 +1,114 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+    @font-face { font-family: "Gaegu"; src: url("assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Gaegu", "Pretendard", sans-serif; color: #3a2418; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .mk { filter: url(#wob-r2); }
+    .ch { position: absolute; width: 0; height: 0; }
+    .ch .pose { position: absolute; bottom: 0; left: 0; translate: -50% 0; width: auto; opacity: 0; transform-origin: 50% 100%; }
+    .ch .pose.on { opacity: 1; }
+    .sp { position: absolute; display: block; }
+    .stk, .badge, .bub {
+      position: absolute; border: 5px solid #3a2418; font-family: "Gaegu", sans-serif; font-weight: 700; color: #3a2418;
+      box-shadow: 6px 7px 0 rgba(58, 36, 24, 0.2);
+      background-image: repeating-linear-gradient(-32deg, rgba(255,255,255,0.3) 0 4px, rgba(255,255,255,0) 4px 11px);
+      -webkit-text-stroke: 1.4px #3a2418;
+    }
+    .stk { padding: 4px 30px 10px; border-radius: 22px 32px 18px 34px / 30px 18px 34px 22px; font-size: 64px; line-height: 1.05; white-space: nowrap; }
+    .bub { background-color: #ffffff; padding: 8px 40px 16px; border-radius: 60px 70px 56px 72px / 70px 56px 72px 60px; font-size: 80px; line-height: 1.05; white-space: nowrap; }
+    .bub::after { content: ""; position: absolute; left: 70px; bottom: -42px; width: 0; height: 0; border-left: 22px solid transparent; border-right: 22px solid transparent; border-top: 42px solid #3a2418; }
+    .bub.r::after { left: auto; right: 70px; }
+    .y { background-color: #ffe27a; } .p { background-color: #ffc4cf; } .m { background-color: #bfeccf; }
+    .l { background-color: #d9c8f5; } .b { background-color: #bfe0f7; } .w { background-color: #ffffff; } .o { background-color: #ffcf9a; }
+    .mark { position: absolute; font-family: "Gaegu", sans-serif; font-weight: 700; color: #e8432c; -webkit-text-stroke: 2px #3a2418; line-height: 1; }
+    .big { position: absolute; font-family: "Gaegu", sans-serif; font-weight: 700; line-height: 1; color: #f08a24; -webkit-text-stroke: 5px #3a2418; white-space: nowrap; text-align: center; }
+    .stamp { position: absolute; border: 9px solid #e8432c; color: #e8432c; font-family: "Gaegu", sans-serif; font-weight: 700; padding: 0 30px 8px; border-radius: 18px; line-height: 1.05; white-space: nowrap; background: rgba(255,250,241,0.92); }
+    .ink { fill: none; stroke: #3a2418; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .red { fill: none; stroke: #e8432c; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+
+  </style>
+  <div id="root" data-composition-id="r2" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="wob-r2" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence id="wob-r2-t" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" /><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+    <div class="vid" id="r2-bg"><img class="vid" src="assets/bg/hook-seoul.jpg" style="clip-path: inset(0 50% 0 0)" alt="" /><img class="vid" src="assets/bg/donostia-b.jpg" style="clip-path: inset(0 0 0 50%)" alt="" /></div><div class="vid" style="background: linear-gradient(rgba(255,250,241,0.43000000000000005) 0%, rgba(255,250,241,0.28) 35%, rgba(255,250,241,0.28) 100%)"></div><svg viewBox="0 0 20 1920" style="position: absolute; left: 530px; top: 0; width: 20px; height: 1920px" data-layout-ignore><path d="M10 0 Q 4 480 12 960 Q 18 1440 8 1920" fill="none" stroke="#3a2418" stroke-width="8" stroke-linecap="round"/></svg>
+    <div class="cam" id="r2-cam">
+      <div class="stk p mk" id="b-t" style="left: 300px; top: 620px; font-size: 80px; opacity: 0;">② 토핑</div>
+      <div class="stk b mk" id="b-l" style="left: 170px; top: 770px; font-size: 56px; opacity: 0;">서울</div>
+      <div class="stk o mk" id="b-r" style="left: 700px; top: 770px; font-size: 56px; opacity: 0;">스페인</div>
+      <svg id="b-f" class="mk" viewBox="0 0 300 260" style="position: absolute; left: 110px; top: 900px; width: 330px; height: 286.0px; opacity: 0;" data-layout-ignore>
+  <path d="M20 120 L 280 120 L 260 240 L 40 240 Z" fill="#fbe6b0" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M16 122 Q 150 92 284 122 L 284 138 Q 150 112 16 138 Z" fill="#b5732f" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M40 120 Q 40 80 80 84 Q 90 54 120 70 Q 150 40 180 70 Q 210 54 222 84 Q 262 80 260 120 Z" fill="#ffffff" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M110 64 Q 100 20 130 18 Q 160 20 150 64 Z" fill="#e8432c" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="122" cy="40" r="3" fill="#ffe27a"/><circle cx="138" cy="50" r="3" fill="#ffe27a"/>
+  <path d="M190 74 Q 186 40 210 40 Q 232 42 222 76 Z" fill="#e8432c" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M150 20 Q 170 0 186 12 Q 170 26 150 20 Z" fill="#6cc48a" stroke="#3a2418" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60 104 Q 90 96 110 108 M180 104 Q 210 96 240 106" fill="none" stroke="#7a4a8a" stroke-width="7" stroke-linecap="round"/></svg><div class="stk p mk" id="b-t0" style="left: 80px; top: 1160px; font-size: 44px; opacity: 0;">딸기</div><div class="stk m mk" id="b-t1" style="left: 220px; top: 1160px; font-size: 44px; opacity: 0;">말차</div><div class="stk l mk" id="b-t2" style="left: 360px; top: 1160px; font-size: 44px; opacity: 0;">크림</div><img class="sp" id="b-o" src="assets/sprites/prop-slice.png" style="left: 640px; top: 920px; width: 300px; opacity: 0;" alt="" /><div class="stamp" id="b-st" style="left: 570px; top: 1160px; font-size: 52px; border-color: #e8432c; color: #e8432c; opacity: 0">오직 치즈 맛!</div>
+      <div class="ch" id="b-ma" style="left: 540px; top: 1600px; opacity: 0"><img class="pose on" id="b-ma-bust-talk" src="assets/sprites/marc-bust-talk.png" style="height: 300px" alt="" /><img class="pose" id="b-ma-bust-shock" src="assets/sprites/marc-bust-shock.png" style="height: 300px" alt="" /></div>
+      <div class="ch" id="b-ca" style="left: 880px; top: 1600px; opacity: 0"><img class="pose on" id="b-ca-talk" src="assets/sprites/cake-talk.png" style="height: 280px" alt="" /><img class="pose" id="b-ca-scold" src="assets/sprites/cake-scold.png" style="height: 280px" alt="" /><img class="pose" id="b-ca-cheer" src="assets/sprites/cake-cheer.png" style="height: 280px" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    /*CUES:START (generado por tools/make-dialogue.mjs) */
+    const T = {"c10":0.12,"c11":2.445,"c12":3.702};
+    const E = {"c10":2.313,"c11":3.57,"c12":6.545};
+    const D = 6.601;
+    /*CUES:END*/
+    const tl = gsap.timeline({ paused: true });
+    const pop = (s, t, r = 0, d = 0.3) =>
+      tl.fromTo(s, { scale: 0, rotation: r - 14, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: d, ease: "back.out(2.4)" }, t);
+    const out = (s, t, d = 0.16) => tl.to(s, { scale: 0, opacity: 0, duration: d, ease: "back.in(2)" }, t);
+    const loop = (s, t0, t1, from, to, per) => {
+      if (t1 - t0 < 0.2) return;
+      const n = Math.max(1, Math.round((t1 - t0) / per));
+      tl.fromTo(s, from, { ...to, duration: (t1 - t0) / n, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: false }, t0);
+    };
+    const sway = (s, t0, t1, amp = 3, per = 0.45) => loop(s, t0, t1, { rotation: -amp }, { rotation: amp }, per);
+    const talk = (s, t0, t1, per = 0.15) => loop(s, t0, t1, { scaleY: 1, scaleX: 1 }, { scaleY: 0.955, scaleX: 1.03 }, per);
+    const bob = (s, t0, t1, h = 10, per = 0.5) => loop(s, t0, t1, { y: 0 }, { y: -h }, per);
+    const hop = (s, t, h = 50) => tl.fromTo(s, { y: 0 }, { y: -h, duration: 0.13, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, t);
+    const shake = (s, t, a = 16, d = 0.36) => {
+      const k = 8;
+      for (let i = 0; i < k; i++) tl.to(s, { x: (i % 2 ? -a : a) * (1 - i / k), duration: d / k, ease: "none" }, t + (i * d) / k);
+      tl.to(s, { x: 0, duration: 0.04 }, t + d);
+    };
+    const pose = (ch, name, t) => {
+      tl.set(`#${ch} .pose`, { opacity: 0 }, t).set(`#${ch}-${name}`, { opacity: 1 }, t);
+      tl.fromTo(`#${ch}`, { scaleY: 0.92, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)", immediateRender: false }, t);
+    };
+    const upIn = (s, t, d = 0.26) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { y: 600 }, { y: 0, duration: d, ease: "back.out(1.7)", immediateRender: false }, t); };
+    const sideIn = (s, t, dx = -600, d = 0.26) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { x: dx }, { x: 0, duration: d, ease: "back.out(1.6)", immediateRender: false }, t); };
+    const cam = (t, s, px, py, d = 0.35, ease = "power3.out") =>
+      tl.to("#r2-cam", { scale: s, x: 540 - px * s, y: 960 - py * s, duration: d, ease }, t);
+    const stampIn = (s, t, r = -6) => tl.fromTo(s, { scale: 2.6, rotation: r - 18, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: 0.18, ease: "power4.in" }, t);
+    const draw = (s, t, d = 0.35) => document.querySelectorAll(s).forEach((p) => {
+      const L = p.getTotalLength();
+      tl.set(p, { strokeDasharray: L, strokeDashoffset: L }, 0).set(p, { opacity: 1 }, t).to(p, { strokeDashoffset: 0, duration: d, ease: "power2.out" }, t);
+    });
+    const boil = () => { for (let i = 0, t = 0; t < D; i++, t = i / 8) tl.set("#wob-r2-t", { attr: { seed: 1 + (i % 6) } }, t); };
+    const punch = (t = 0, k = 0.07) => tl.fromTo("#r2-cam", { scale: 1 + k, x: -540 * k, y: -960 * k }, { scale: 1, x: 0, y: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, t);
+    const whip = (s, t, dx = 1400, d = 0.22) => tl.to(s, { x: dx, rotation: dx > 0 ? 12 : -12, duration: d, ease: "power2.in" }, t);
+    tl.set("#r2-cam", { transformOrigin: "0 0" }, 0);
+    if (document.getElementById("r2-bg")) tl.fromTo("#r2-bg", { scale: 1.0, transformOrigin: "50% 60%" }, { scale: 1.09, duration: D, ease: "none" }, 0);
+    boil();
+    punch(0);
+    tl.fromTo("#b-t", { scale: 2.2, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.22, ease: "power4.in" }, 0.05);
+    pop("#b-l", 0.3, -4, 0.22); pop("#b-r", 0.4, 4, 0.22);
+    upIn("#b-ma", 0.1); talk("#b-ma", 0.3, E.c12);
+    // cámara: Seúl → España → plano general
+    cam(T.c10, 1.04, 500, 980, 0.4, "power2.inOut");
+    tl.to("#b-ma", { rotation: -9, x: -40, duration: 0.25 }, T.c10);
+    cam(T.c12, 1.04, 580, 980, 0.4, "power2.inOut");
+    tl.to("#b-ma", { rotation: 9, x: 40, duration: 0.25 }, T.c12);
+    tl.to("#b-t", { opacity: 0, duration: 0.15 }, T.c10 + 0.6);
+    pop("#b-f", T.c10 + 0.8, -4, 0.3); bob("#b-f", T.c10 + 1.2, D, 8, 0.45);
+    pop("#b-t0", T.c10 + 1.0, -6, 0.22); pop("#b-t1", T.c10 + 1.2, 0, 0.22); pop("#b-t2", T.c10 + 1.4, 6, 0.22);
+    tl.set("#b-o", { opacity: 1 }, T.c11 - 0.1); tl.fromTo("#b-o", { x: 500 }, { x: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, T.c11 - 0.1);
+    stampIn("#b-st", T.c12 + 1.0, -5); shake("#r2-cam", T.c12 + 1.1, 8, 0.3);
+    cam(E.c12 + 0.1, 1, 540, 960, 0.4, "power2.inOut");
+    upIn("#b-ca", T.c11 - 0.2); pose("b-ca", "scold", T.c11); talk("#b-ca", T.c11, E.c11); hop("#b-ca", T.c11 + 0.05, 45);
+    pose("b-ma", "bust-shock", T.c11 + 0.1); pose("b-ma", "bust-talk", T.c12);
+    pose("b-ca", "cheer", T.c12 + 1.0); hop("#b-ca", T.c12 + 1.05, 55);
+    window.__timelines["r2"] = tl;
+  </script>
+</template>

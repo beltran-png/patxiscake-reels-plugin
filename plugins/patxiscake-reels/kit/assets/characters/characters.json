@@ -1,0 +1,37 @@
+{
+  "_nota": "Alturas relativas definidas por código (1.0 = el más alto). Aprobadas por el equipo: Yuki = Rafa, Patxi = Marc.",
+  "yuki": {
+    "file": "yuki.png",
+    "height": 1.0,
+    "name_ko": "유키"
+  },
+  "patxi": {
+    "file": "patxi.png",
+    "height": 0.92,
+    "name_ko": "빠치 (현서)"
+  },
+  "marc": {
+    "file": "marc.png",
+    "height": 0.92,
+    "name_ko": "마크"
+  },
+  "rafa": {
+    "file": "rafa.png",
+    "height": 1.0,
+    "name_ko": "라파"
+  },
+  "mascot": {
+    "file": "../sprites/cut/mascot-idle.png",
+    "height": 0.62,
+    "name_ko": "빠치 케이크 (마스코트)",
+    "poses": [
+      "idle",
+      "wave",
+      "happy",
+      "jump",
+      "surprised",
+      "heart-eyes"
+    ],
+    "_nota": "v2 (ChatGPT, 11 dic 2026) en assets/sprites/cut/mascot-*.png. La v1 en código sigue en mascot.svg."
+  }
+}

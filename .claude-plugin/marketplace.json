@@ -1,0 +1,14 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "patxiscake",
+  "description": "Herramientas internas del equipo Patxiscake.",
+  "owner": { "name": "Patxiscake" },
+  "plugins": [
+    {
+      "name": "patxiscake-reels",
+      "source": "./plugins/patxiscake-reels",
+      "description": "Crea reels animados de Patxiscake con HyperFrames y TU propia clave de ElevenLabs.",
+      "version": "1.0.0"
+    }
+  ]
+}

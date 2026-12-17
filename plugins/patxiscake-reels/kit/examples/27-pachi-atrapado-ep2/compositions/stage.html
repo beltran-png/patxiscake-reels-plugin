@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #fffaf1;
+      overflow: hidden;
+    }
+    #stage-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 87, 33, 0.07) 2px, transparent 2.5px);
+      background-size: 46px 46px;
+    }
+    #stage-floor {
+      position: absolute;
+      left: 0;
+      top: 1250px;
+      width: 1080px;
+      height: 670px;
+    }
+  </style>
+  <div id="root" data-composition-id="stage" data-width="1080" data-height="1920">
+    <div id="stage-dots"></div>
+    <!-- suelo de papel rasgado #F4EADB con borde marrón tembloroso -->
+    <svg id="stage-floor" viewBox="0 0 1080 670" data-layout-ignore>
+      <path id="stage-floor-paper"
+        d="M0 62 L40 48 L78 66 L121 44 L170 60 L214 40 L262 63 L301 46 L350 58 L398 38 L441 61 L489 45 L530 64 L577 42 L622 59 L668 39 L713 62 L759 47 L802 65 L851 43 L894 58 L942 40 L987 63 L1036 46 L1080 60 L1080 670 L0 670 Z"
+        fill="#F4EADB" stroke="#5C3A22" stroke-width="5" stroke-linejoin="round" />
+      <path d="M90 170 Q 300 150 520 172 T 980 160" fill="none" stroke="#E6D6BF" stroke-width="6" stroke-linecap="round" />
+      <path d="M160 300 Q 420 282 700 304 T 1010 296" fill="none" stroke="#E6D6BF" stroke-width="6" stroke-linecap="round" />
+    </svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // el papel "respira" muy poco para que el fondo no esté muerto
+    tl.fromTo("#stage-dots", { y: 0 }, { y: -46, duration: 44, ease: "none" }, 0);
+    window.__timelines["stage"] = tl;
+  </script>
+</template>

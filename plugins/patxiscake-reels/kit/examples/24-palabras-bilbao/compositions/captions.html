@@ -1,0 +1,69 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+    @font-face { font-family: "Gaegu"; src: url("assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 90px; top: 250px; width: 870px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+    .chip { display: inline-block; font-family: "Gaegu", sans-serif; font-weight: 700; font-size: 50px; line-height: 1; padding: 6px 24px 12px; border: 5px solid #241a14; border-radius: 22px 30px 18px 32px / 28px 18px 32px 22px; color: #241a14; transform: rotate(-3deg); }
+    .cap-in { display: inline-block; font-family: "Pretendard", sans-serif; font-weight: 900; font-size: 88px; line-height: 1.16; letter-spacing: -0.02em; color: #ffffff; -webkit-text-stroke: 17px #241a14; paint-order: stroke fill; word-break: keep-all; filter: drop-shadow(0 8px 0 rgba(36,26,20,0.22)); }
+    .cap-in em { font-style: normal; color: #f08a24; }
+    .cap-in.narr { color: #fff6d8; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="c01" class="cap clip" data-start="0" data-duration="2.166" data-track-index="2">
+      <span id="c01-in" class="cap-in">빌바오 사람처럼 <em>인사</em>하고 싶다면?</span>
+    </div>
+    <div id="c02" class="cap clip" data-start="2.166" data-duration="1.781" data-track-index="2">
+      <span id="c02-in" class="cap-in">딱 <em>다섯&nbsp;단어</em>만 외워요!</span>
+    </div>
+    <div id="c03" class="cap clip" data-start="3.947" data-duration="2.186" data-track-index="2">
+      <span id="c03-in" class="cap-in"><em>아우파!</em> 안녕! 그리고 <em>파이팅!</em></span>
+    </div>
+    <div id="c04" class="cap clip" data-start="6.133" data-duration="2.346" data-track-index="2">
+      <span id="c04-in" class="cap-in">만날 때도, 응원할 때도 <em>아우파</em>!</span>
+    </div>
+    <div id="c05" class="cap clip" data-start="8.479" data-duration="2.266" data-track-index="2">
+      <span id="c05-in" class="cap-in"><em>보초</em>, 빌바오의 <em>별명</em>이에요</span>
+    </div>
+    <div id="c06" class="cap clip" data-start="10.745" data-duration="2.349" data-track-index="2">
+      <span id="c06-in" class="cap-in">산에 둘러싸인 <em>움푹한&nbsp;곳</em>이라서요</span>
+    </div>
+    <div id="c07" class="cap clip" data-start="13.094" data-duration="2.377" data-track-index="2">
+      <span id="c07-in" class="cap-in"><em>핀초</em>, 빵 위에 올린 <em>한입&nbsp;요리</em></span>
+    </div>
+    <div id="c08" class="cap clip" data-start="15.471" data-duration="2.004" data-track-index="2">
+      <span id="c08-in" class="cap-in">바에서 <em>하나씩</em> 골라 먹어요</span>
+    </div>
+    <div id="c09" class="cap clip" data-start="17.475" data-duration="2.209" data-track-index="2">
+      <span id="c09-in" class="cap-in"><em>차펠라</em>, 바스크 <em>베레모</em>예요</span>
+    </div>
+    <div id="c10" class="cap clip" data-start="19.684" data-duration="1.99" data-track-index="2">
+      <span id="c10-in" class="cap-in">우리 마스코트도 <em>쓰고&nbsp;있죠</em>?</span>
+    </div>
+    <div id="c11" class="cap clip" data-start="21.674" data-duration="1.567" data-track-index="2">
+      <span id="c11-in" class="cap-in">헤어질 땐, <em>아구르!</em></span>
+    </div>
+    <div id="c12" class="cap clip" data-start="23.241" data-duration="2.407" data-track-index="2">
+      <span id="c12-in" class="cap-in">댓글에 <em>아우파!</em> 남겨 주세요</span>
+    </div>
+    <div id="c13" class="cap clip" data-start="25.648" data-duration="2.226" data-track-index="2">
+      <span id="c13-in" class="cap-in">바스크에서 온 맛, <em>빠치즈케이크</em>!</span>
+    </div>
+    <div id="c14" class="cap clip" data-start="27.874" data-duration="2.179" data-track-index="2">
+      <span id="c14-in" class="cap-in"><em>12월&nbsp;16일</em> 판매 오픈!</span>
+    </div>
+    <div id="c15" class="cap clip" data-start="30.053" data-duration="3.573" data-track-index="2">
+      <span id="c15-in" class="cap-in"><em>팔로우</em>하고 <em>프로필&nbsp;링크</em>에서 만나요!</span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll("#root .cap").forEach((el) => {
+      const t = parseFloat(el.dataset.start);
+      tl.fromTo(el.querySelector(".cap-in"), { scale: t === 0 ? 1 : 0.8, y: t === 0 ? 0 : 20 }, { scale: 1, y: 0, duration: 0.2, ease: "back.out(2.6)" }, t);
+      const chip = el.querySelector(".chip");
+      if (chip) tl.fromTo(chip, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.16, ease: "back.out(3)" }, t);
+    });
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

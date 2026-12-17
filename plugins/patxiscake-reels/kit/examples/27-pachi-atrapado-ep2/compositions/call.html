@@ -1,0 +1,164 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; src: url("assets/fonts/PretendardVariable.ttf"); font-weight: 100 900; }
+    @font-face { font-family: "Gaegu"; src: url("assets/fonts/Gaegu-Bold.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Gaegu", "Pretendard", sans-serif; color: #3a2418; }
+    .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .bg { position: absolute; left: -700px; top: -700px; width: 2480px; height: 3320px; }
+    .mk { filter: url(#wob-call); }
+    .ch { position: absolute; width: 0; height: 0; }
+    .ch .pose { position: absolute; bottom: 0; left: 0; translate: -50% 0; width: auto; opacity: 0; transform-origin: 50% 100%; }
+    .ch .pose.on { opacity: 1; }
+    .sp { position: absolute; display: block; }
+    .stk, .badge {
+      position: absolute; border: 5px solid #3a2418; font-family: "Gaegu", sans-serif; font-weight: 700; color: #3a2418;
+      box-shadow: 6px 7px 0 rgba(58, 36, 24, 0.2);
+      background-image: repeating-linear-gradient(-32deg, rgba(255,255,255,0.3) 0 4px, rgba(255,255,255,0) 4px 11px);
+      -webkit-text-stroke: 1.4px #3a2418;
+    }
+    .stk { padding: 4px 30px 10px; border-radius: 22px 32px 18px 34px / 30px 18px 34px 22px; font-size: 64px; line-height: 1.05; white-space: nowrap; }
+    .badge { display: flex; align-items: center; justify-content: center; border-radius: 30px 38px 26px 40px / 38px 26px 40px 30px; font-size: 84px; line-height: 1; }
+    .y { background-color: #ffe27a; } .p { background-color: #ffc4cf; } .m { background-color: #bfeccf; }
+    .l { background-color: #d9c8f5; } .b { background-color: #bfe0f7; } .w { background-color: #ffffff; }
+    .mark { position: absolute; font-family: "Gaegu", sans-serif; font-weight: 700; color: #e8432c; -webkit-text-stroke: 2px #3a2418; line-height: 1; }
+    .stamp { position: absolute; border: 9px solid #e8432c; color: #e8432c; font-family: "Gaegu", sans-serif; font-weight: 700; padding: 0 30px 8px; border-radius: 18px; line-height: 1.05; white-space: nowrap; background: rgba(255,250,241,0.92); }
+    .cf { position: absolute; width: 22px; height: 30px; border: 3px solid #3a2418; opacity: 0; }
+    .sweat { position: absolute; width: 50px; height: 76px; }
+
+    #k-bg { background: #ffe9ec; }
+    #k-phone { position: absolute; left: 150px; top: 570px; width: 780px; height: 980px; border: 12px solid #3a2418; border-radius: 70px; background: #2d2a33; overflow: hidden; }
+    #k-incoming { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 110px; color: #ffffff; font-family: "Pretendard"; font-weight: 800; }
+    #k-incoming .big { font-size: 70px; } #k-incoming .sm { font-size: 38px; opacity: 0.75; margin-top: 8px; }
+    #k-faces { display: flex; gap: 24px; margin-top: 60px; }
+    .k-face { width: 180px; height: 180px; border-radius: 50%; border: 7px solid #ffffff; overflow: hidden; position: relative; background: #ffd9de; }
+    .k-face img { position: absolute; width: 190px; left: -5px; top: 6px; }
+    #k-accept { position: absolute; left: 305px; top: 730px; width: 150px; height: 150px; border-radius: 50%; background: #3ccf6e; border: 7px solid #3a2418; }
+    #k-grid { position: absolute; inset: 0; opacity: 0; }
+    .cw { position: absolute; border: 7px solid #3a2418; border-radius: 34px; overflow: hidden; transform-origin: 50% 50%; }
+    .cw-in { position: absolute; inset: 0; }
+    .bu { position: absolute; transform-origin: 50% 100%; }
+    .cw-name { position: absolute; left: 14px; bottom: 12px; background: rgba(36,26,20,0.78); color: #fff; font-family: "Pretendard"; font-weight: 800; font-size: 32px; padding: 2px 16px 4px; border-radius: 14px; }
+    .cw-hi { position: absolute; border: 12px solid #ffd84a; border-radius: 34px; opacity: 0; }
+    #k-d4 { position: absolute; left: 590px; top: 1470px; font-size: 68px; }
+    #k-km { position: absolute; left: 120px; top: 1400px; font-size: 54px; }
+
+  </style>
+  <div id="root" data-composition-id="call" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="wob-call" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence id="wob-call-t" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" /><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+    
+    <div class="cam" id="call-cam">
+      <div class="bg" id="k-bg"></div>
+      <div id="k-phone">
+        <div id="k-incoming">
+          <div class="big">서울 친구들</div><div class="sm">영상통화 중…</div>
+          <div id="k-faces">
+            <div class="k-face" style="background: #cfe6ff"><img src="assets/sprites/marc-bust-talk.png" alt="" /></div>
+            <div class="k-face" style="background: #d6f3df"><img src="assets/sprites/yuki-bust-talk.png" style="top: 0" alt="" /></div>
+            <div class="k-face"><img src="assets/sprites/rafa-bust-talk.png" alt="" /></div>
+          </div>
+        </div>
+        <div id="k-accept"><svg viewBox="0 0 100 100" style="width: 100%; height: 100%"><path d="M30 38 Q 30 28 40 30 L 46 42 Q 46 48 40 50 Q 46 62 56 66 Q 58 60 64 60 L 74 66 Q 76 76 66 76 Q 34 72 26 40 Z" fill="#ffffff"/></svg></div>
+        <div id="k-grid">
+          <div class="cw" id="k-marc" style="left: 30px; top: 30px; width: 330px; height: 370px; background: #cfe6ff">
+          <div class="cw-in"><img class="bu" id="k-marc-a" src="assets/sprites/marc-bust-talk.png" style="width: 270px; left: 30px; top: 40px; opacity: 1" alt="" /><img class="bu" id="k-marc-b" src="assets/sprites/marc-bust-shock.png" style="width: 270px; left: 30px; top: 40px; opacity: 0" alt="" /></div>
+          <div class="cw-name">마크 · 서울</div>
+        </div>
+          <div class="cw" id="k-yuki" style="left: 384px; top: 30px; width: 330px; height: 370px; background: #d6f3df">
+          <div class="cw-in"><img class="bu" id="k-yuki-a" src="assets/sprites/yuki-bust-talk.png" style="width: 250px; left: 40px; top: 20px; opacity: 1" alt="" /></div>
+          <div class="cw-name">유키 · 서울</div>
+        </div>
+          <div class="cw" id="k-rafa" style="left: 30px; top: 430px; width: 330px; height: 370px; background: #ffd9de">
+          <div class="cw-in"><img class="bu" id="k-rafa-a" src="assets/sprites/rafa-bust-talk.png" style="width: 270px; left: 30px; top: 40px; opacity: 1" alt="" /><img class="bu" id="k-rafa-b" src="assets/sprites/rafa-bust-worried.png" style="width: 270px; left: 30px; top: 40px; opacity: 0" alt="" /></div>
+          <div class="cw-name">라파 · 서울</div>
+        </div>
+          <div class="cw" id="k-patxi" style="left: 384px; top: 430px; width: 330px; height: 370px; background: #f1ead9">
+          <div class="cw-in"><img class="bu" id="k-px-a" src="assets/sprites/patxi-sad.png" style="width: 300px; left: 15px; top: 10px" alt="" /></div>
+          <div class="cw-name">빠치 · 빌바오 +7km</div>
+        </div>
+          <div class="cw-hi" id="k-hi-marc" style="left: 30px; top: 30px; width: 330px; height: 370px"></div>
+          <div class="cw-hi" id="k-hi-yuki" style="left: 384px; top: 30px; width: 330px; height: 370px"></div>
+          <div class="cw-hi" id="k-hi-rafa" style="left: 30px; top: 430px; width: 330px; height: 370px"></div>
+          <div class="cw-hi" id="k-hi-patxi" style="left: 384px; top: 430px; width: 330px; height: 370px"></div>
+          <div style="position: absolute; left: 280px; top: 840px; width: 200px; height: 90px; border-radius: 50px; background: #e8432c; border: 6px solid #3a2418"></div>
+        </div>
+      </div>
+      <div class="stk m mk" id="k-km" style="opacity: 0">출시는 우리가! ♥</div>
+      <div class="stamp" id="k-d4" style="opacity: 0">꼭 와야 해!</div>
+      <div class="mark" id="k-ex" style="left: 80px; top: 600px; font-size: 130px; opacity: 0">?!</div>
+    </div>
+  </div>
+  <script>
+    /*CUES:START (generado por tools/make-dialogue.mjs) */
+    const T = {"c10":1.15,"c11":2.699,"c12":4.782,"c13":6.911,"c14":9.168};
+    const E = {"c10":2.539,"c11":4.622,"c12":6.751,"c13":9.008,"c14":10.65};
+    const D = 10.69;
+    /*CUES:END*/
+    const tl = gsap.timeline({ paused: true });
+    const pop = (s, t, r = 0, d = 0.3) =>
+      tl.fromTo(s, { scale: 0, rotation: r - 14, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: d, ease: "back.out(2.4)" }, t);
+    const out = (s, t, d = 0.16) => tl.to(s, { scale: 0, opacity: 0, duration: d, ease: "back.in(2)" }, t);
+    const loop = (s, t0, t1, from, to, per) => {
+      if (t1 - t0 < 0.2) return;
+      const n = Math.max(1, Math.round((t1 - t0) / per));
+      tl.fromTo(s, from, { ...to, duration: (t1 - t0) / n, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, t0);
+    };
+    const sway = (s, t0, t1, amp = 3, per = 0.45) => loop(s, t0, t1, { rotation: -amp }, { rotation: amp }, per);
+    const talk = (s, t0, t1, per = 0.15) => loop(s, t0, t1, { scaleY: 1, scaleX: 1 }, { scaleY: 0.955, scaleX: 1.03 }, per);
+    const bob = (s, t0, t1, h = 10, per = 0.5) => loop(s, t0, t1, { y: 0 }, { y: -h }, per);
+    const hop = (s, t, h = 50) => tl.fromTo(s, { y: 0 }, { y: -h, duration: 0.13, ease: "power2.out", yoyo: true, repeat: 1 }, t);
+    const shake = (s, t, a = 16, d = 0.36) => {
+      const k = 8;
+      for (let i = 0; i < k; i++) tl.to(s, { x: (i % 2 ? -a : a) * (1 - i / k), duration: d / k, ease: "none" }, t + (i * d) / k);
+      tl.to(s, { x: 0, duration: 0.04 }, t + d);
+    };
+    // cambio de pose seco con rebote: pose(id-del-personaje, "nombre", t)
+    const pose = (ch, name, t) => {
+      tl.set(`#${ch} .pose`, { opacity: 0 }, t).set(`#${ch}-${name}`, { opacity: 1 }, t);
+      tl.fromTo(`#${ch}`, { scaleY: 0.92, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)" }, t);
+    };
+    const cam = (t, s, px, py, d = 0.35, ease = "power3.out") =>
+      tl.to("#call-cam", { scale: s, x: 540 - px * s, y: 960 - py * s, duration: d, ease }, t);
+    const camSet = (t, s, px, py) => tl.set("#call-cam", { scale: s, x: 540 - px * s, y: 960 - py * s }, t);
+    const stampIn = (s, t, r = -6) => tl.fromTo(s, { scale: 2.6, rotation: r - 18, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: 0.18, ease: "power4.in" }, t);
+    const boil = () => { for (let i = 0, t = 0; t < D; i++, t = i / 8) tl.set("#wob-call-t", { attr: { seed: 1 + (i % 6) } }, t); };
+    const burst = (sel, t) => document.querySelectorAll(sel).forEach((el, i) => {
+      const dx = +el.dataset.dx, dy = +el.dataset.dy, r = +el.dataset.r;
+      tl.fromTo(el, { x: 0, y: 0, rotation: 0, opacity: 1, scale: 0.4 }, { x: dx, y: dy, rotation: r, scale: 1, duration: 0.45, ease: "power3.out" }, t + i * 0.008);
+      tl.to(el, { y: dy + 300, rotation: r + 180, opacity: 0, duration: 0.9, ease: "power1.in" }, t + 0.45 + i * 0.008);
+    });
+    tl.set("#call-cam", { transformOrigin: "0 0" }, 0);
+    boil();
+
+    // timbre: el móvil sube vibrando (antes de que hable Marc)
+    tl.fromTo("#k-phone", { y: 1300, rotation: 8 }, { y: 0, rotation: 0, duration: 0.4, ease: "back.out(1.4)" }, 0);
+    shake("#k-phone", 0.45, 12, 0.3); shake("#k-phone", 0.85, 12, 0.3);
+    tl.fromTo("#k-accept", { scale: 1 }, { scale: 1.15, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.3);
+    tl.to("#k-incoming, #k-accept", { opacity: 0, duration: 0.12 }, T.c07 - 0.12);
+    tl.to("#k-grid", { opacity: 1, duration: 0.12 }, T.c07 - 0.12);
+    ["#k-marc", "#k-yuki", "#k-rafa", "#k-patxi"].forEach((s, i) => pop(s, T.c07 - 0.1 + i * 0.05, 0, 0.28));
+    const speak = (who, a, b, img) => {
+      tl.set(`#k-hi-${who}`, { opacity: 1 }, a).set(`#k-hi-${who}`, { opacity: 0 }, b);
+      talk(img, a, b, 0.14);
+    };
+    speak("marc", T.c10, E.c10, "#k-marc-a");
+    // c11: Patxi se disculpa y se hunde
+    speak("patxi", T.c11, E.c11, "#k-px-a");
+    tl.to("#k-px-a", { y: 40, scaleY: 0.94, duration: 0.8, ease: "sine.inOut" }, T.c11 + 0.4);
+    tl.set("#k-marc-a", { opacity: 0 }, T.c11 + 0.6).set("#k-marc-b", { opacity: 1 }, T.c11 + 0.6);
+    // c12: Yuki le tranquiliza
+    speak("yuki", T.c12, E.c12, "#k-yuki-a");
+    hop("#k-yuki-a", T.c12 + 0.1, 30);
+    pop("#k-km", T.c12 + 0.7, -3, 0.28);
+    tl.set("#k-marc-b", { opacity: 0 }, T.c12 + 0.3).set("#k-marc-a", { opacity: 1 }, T.c12 + 0.3);
+    // c13: Rafa: ven con calma
+    speak("rafa", T.c13, E.c13, "#k-rafa-a");
+    tl.to("#k-px-a", { y: 0, scaleY: 1, duration: 0.4, ease: "back.out(2)" }, T.c13 + 0.6);
+    hop("#k-px-a", T.c13 + 1.0, 30);
+    // c14: Marc: pero tienes que llegar
+    speak("marc", T.c14, E.c14, "#k-marc-a");
+    stampIn("#k-d4", T.c14 + 0.4, 7);
+    shake("#k-phone", T.c14 + 0.55, 10, 0.24);
+
+    window.__timelines["call"] = tl;
+  </script>
+</template>
